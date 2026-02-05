@@ -55,7 +55,12 @@ public abstract class GeneralPage {
 	}
 
 	public boolean isLogoutDisplayed() {
-		return Constant.WEBDRIVER.findElements(tabLogout).size() > 0;
+		try {
+			return Constant.WEBDRIVER.findElement(tabLogout).isDisplayed();
+		} catch (Exception e) {
+			return false;
+		}
+		
 	}
 
 }

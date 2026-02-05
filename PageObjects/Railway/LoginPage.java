@@ -45,14 +45,17 @@ public class LoginPage extends GeneralPage {
 		this.getBtnLogin().click();
 	}
 	
-	public HomePage login(Account account) {
+	@SuppressWarnings("unchecked")
+	public <T extends GeneralPage> T login(Account account) {
 		this.getTxtUsername().clear();
 		this.getTxtUsername().sendKeys(account.getEmail());
 		this.getTxtPassword().clear();
 		this.getTxtPassword().sendKeys(account.getPassword());
 		Utilities.scrollToElement(getBtnLogin());
 		this.getBtnLogin().click();
-		return new HomePage();
+		if (isLogoutDisplayed())
+			return (T) new HomePage();
+		return (T) new LoginPage();
 	}
 
 }
