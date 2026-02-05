@@ -8,6 +8,7 @@ public class Constant {
 	public static final String RAILWAY_URL = "http://saferailway.somee.com/Page/HomePage.cshtml";
 	public static final String USERNAME = "bchothngc@gmail.com";
 	public static final String PASSWORD = "12345678";
+	public static final String FAKEEMAILWEBPATH = "https://www.guerrillamail.com/";
 	
 	
 }

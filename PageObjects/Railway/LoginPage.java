@@ -3,7 +3,9 @@ package Railway;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import Common.Utilities;
 import Constant.Constant;
+import entity.Account;
 
 public class LoginPage extends GeneralPage {
 	private final By _txtUsername = By.xpath("//input[@id='username']");
@@ -27,9 +29,28 @@ public class LoginPage extends GeneralPage {
 		return Constant.WEBDRIVER.findElement(_lblLoginErrorMsg);
 	}
 	
-	public HomePage login(String username, String password) {
+	public String getLoginErrorMessage() {
+		return this.getLblLoginErrorMessage().getText();
+	}
+		
+	public void setUsername(String username) {
 		this.getTxtUsername().sendKeys(username);
+	}
+	
+	public void setPassword(String password) {
 		this.getTxtPassword().sendKeys(password);
+	}
+	
+	public void clickLogin() {
+		this.getBtnLogin().click();
+	}
+	
+	public HomePage login(Account account) {
+		this.getTxtUsername().clear();
+		this.getTxtUsername().sendKeys(account.getEmail());
+		this.getTxtPassword().clear();
+		this.getTxtPassword().sendKeys(account.getPassword());
+		Utilities.scrollToElement(getBtnLogin());
 		this.getBtnLogin().click();
 		return new HomePage();
 	}

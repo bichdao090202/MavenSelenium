@@ -1,25 +1,25 @@
 package Railway;
 
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import Constant.Constant;
 
-public class GeneralTest {
+public class TestBase {
 	
 	@BeforeMethod
 	public void beforeMethod() {
-		System.out.println("Pre-condition");
 		//System.setProperty("webdriver.chrome.driver", Utilities.getProjectPath()+"\\Executable\\chromedriver.exe");
 		Constant.WEBDRIVER = new ChromeDriver();
 		Constant.WEBDRIVER.manage().window().maximize();
+//		Constant.WEBDRIVER.manage().window().setSize(new Dimension(1020, 1080));
 	}
 	
 	@AfterMethod
 	public void afterMethod() {
-		System.out.println("Post-condition");
-		Constant.WEBDRIVER.quit();
+//		Constant.WEBDRIVER.quit();
 	}
 
 }

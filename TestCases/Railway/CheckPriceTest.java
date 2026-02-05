@@ -4,7 +4,7 @@ import org.testng.annotations.Test;
 
 import BookTicket.TicketPricePage;
 
-public class CheckPriceTest extends GeneralTest{
+public class CheckPriceTest extends TestBase{
 	
 	@Test
 	public void TC_CP01() {

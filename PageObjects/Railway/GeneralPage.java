@@ -1,17 +1,18 @@
 package Railway;
 
 
-import java.util.NoSuchElementException;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import BookTicket.TicketPricePage;
+import Common.Utilities;
 import Constant.Constant;
 
-public class GeneralPage {
+public abstract class GeneralPage {
 	private final By tabLogin = By.xpath("//div[@id='menu']//a[@href='/Account/Login.cshtml']");
 	private final By tabLogout = By.xpath("//div[@id='menu']//a[@href='/Account/Logout']");
+	private final By tabFAQ = By.xpath("//div[@id='menu']//a[@href='/Page/FAQ.cshtml']");
+	private final By tabRegister = By.xpath("//div[@id='menu']//a[@href='/Account/Register.cshtml']");
 	private final By tabTicketPrice = By.xpath("//div[@id='menu']//a[@href='/Page/TrainPriceListPage.cshtml']");
 	private final By lbWelcomeMessage = By.xpath("//div[@class='account']/strong");
 	
@@ -23,8 +24,16 @@ public class GeneralPage {
 		return Constant.WEBDRIVER.findElement(tabLogout);
 	}
 	
+	protected WebElement getTabFAQ() {
+		return Constant.WEBDRIVER.findElement(tabFAQ);
+	}
+	
 	protected WebElement getTabTicketPrice() {
 		return Constant.WEBDRIVER.findElement(tabTicketPrice);
+	}
+	
+	protected WebElement getTabRegister() {
+		return Constant.WEBDRIVER.findElement(tabRegister);
 	}
 	
 	protected WebElement getLbWelcomeMessage() {
@@ -45,13 +54,30 @@ public class GeneralPage {
 		return new TicketPricePage();
 	}
 	
-	public boolean isLogoutDisplayed() {
-	    try {
-	        return this.getTabLougout().isDisplayed();
-	    } catch (NoSuchElementException e) {
-	        return false;
-	    }
+	public FAQPage gotoFAQPage() {
+		this.getTabFAQ().click();;
+		return new FAQPage();
 	}
+	
+	public RegisterPage gotoRegisterPage() {
+		this.getTabRegister().click();;
+		return new RegisterPage();
+	}
+	
+	public FakeEmailPage gotoFakeEmailPage(String fakeEmailPageLink) {
+		Constant.WEBDRIVER.navigate().to(fakeEmailPageLink);
+		return new FakeEmailPage();
+	}
+	
+	public boolean isLogoutDisplayed() {
+		return Constant.WEBDRIVER.findElements(tabLogout).size() > 0;
+	}
+	
+	public void logout() {
+		if (isLogoutDisplayed())
+			this.getTabLougout().click();
+	}
+	
 	
 	
 	
