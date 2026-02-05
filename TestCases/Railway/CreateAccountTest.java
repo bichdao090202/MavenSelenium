@@ -5,6 +5,7 @@ import org.testng.annotations.Test;
 
 import Common.Utilities;
 import Constant.Constant;
+import Enums.MenuItem;
 import entity.Account;
 
 public class CreateAccountTest extends TestBase {
@@ -14,16 +15,13 @@ public class CreateAccountTest extends TestBase {
 	 */
 	@Test
 	public void TC07() {
-		HomePage homePage;
-		RegisterPage registerPage;
 		Account account;
 		String pid = "12345678";
 		String actualMsg;
 		String expectedMsg;
 		
-		homePage = new HomePage();
 		homePage.open();
-		registerPage = homePage.gotoRegisterPage();
+		homePage.gotoPage(MenuItem.REGISTER);
 		account = new Account(Constant.USERNAME,Constant.PASSWORD,pid);
 		registerPage.createAccount(account);
 		
@@ -37,8 +35,6 @@ public class CreateAccountTest extends TestBase {
 	 */
 	@Test
 	public void TC08() {
-		HomePage homePage;
-		RegisterPage registerPage;
 		Account account;
 		String actualFormErrorMsg;
 		String expectedFormErrorMsg;
@@ -47,9 +43,8 @@ public class CreateAccountTest extends TestBase {
 		String actualPidErrorMsg;
 		String expectedPidErrorMsg;
 		
-		homePage = new HomePage();
 		homePage.open();
-		registerPage = homePage.gotoRegisterPage();
+		homePage.gotoPage(MenuItem.REGISTER);
 		account = new Account(Constant.USERNAME,"","");
 		registerPage.createAccount(account);
 		
@@ -70,8 +65,6 @@ public class CreateAccountTest extends TestBase {
 	 */
 	@Test
 	public void TC09() {
-		HomePage homePage;
-		RegisterPage registerPage;
 		Account account;
 		String password = "12345678";
 		String pid = "12345678";
@@ -80,7 +73,6 @@ public class CreateAccountTest extends TestBase {
 		FakeEmailPage fakeEmailPage;
 		String fakeEmail;
 		
-		homePage = new HomePage();
 		fakeEmailPage = homePage.gotoFakeEmailPage(Constant.FAKEEMAILWEBPATH);
 		fakeEmail = fakeEmailPage.getFakeEmail();
 		System.out.println(fakeEmail);
@@ -93,7 +85,7 @@ public class CreateAccountTest extends TestBase {
 		} 
 		
 		homePage.open();
-		registerPage = homePage.gotoRegisterPage();
+		homePage.gotoPage(MenuItem.REGISTER);
 		account = new Account(fakeEmail,password,pid);
 		registerPage.createAccount(account);
 		
@@ -108,6 +100,23 @@ public class CreateAccountTest extends TestBase {
 //		actualMsg = registerPage.getSuccessMessage();
 //		expectedMsg = "Registration Confirmed! You can now log in to the site.";
 //		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Success message is not displayed as expected");
+	}
+	
+	@Test
+	public void TC10() {
+		//tbmnthjn@sharklasers.com
+		Account account;
+		String password = "12345678";
+		String pid = "12345678";
+		String actualMsg;
+		String expectedMsg;
+		FakeEmailPage fakeEmailPage;
+		String fakeEmail = "tbmnthjn";
+		
+		fakeEmailPage = homePage.gotoFakeEmailPage(Constant.FAKEEMAILWEBPATH);
+		fakeEmailPage.clickConfirmEmail(fakeEmail);
+		
+		
 	}
 	
 	

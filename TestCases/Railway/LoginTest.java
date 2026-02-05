@@ -4,6 +4,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import Constant.Constant;
+import Enums.MenuItem;
 import entity.Account;
 
 
@@ -14,16 +15,13 @@ public class LoginTest extends TestBase {
 	 * User can log into Railway with valid username and password
 	 */
 	@Test
-	public void TC01() {
-		HomePage homePage;
-		LoginPage loginPage;
+	public void TC01_LoginWithUsername() {
 		Account account;
 		String actualMsg;
 		String expectedMsg;
 		
-		homePage = new HomePage();
 		homePage.open();
-		loginPage = homePage.gotoLoginPage();
+		homePage.gotoPage(MenuItem.LOGIN);
 		account = new Account(Constant.USERNAME,Constant.PASSWORD);
 		
 		actualMsg = loginPage.login(account).getWelcomeMessage();
@@ -36,15 +34,12 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC02() {
-		HomePage homePage;
-		LoginPage loginPage;
 		Account account;
 		String actualMsg;
 		String expectedMsg;
 		
-		homePage = new HomePage();
 		homePage.open();
-		loginPage = homePage.gotoLoginPage();
+		homePage.gotoPage(MenuItem.LOGIN);
 		account = new Account("",Constant.PASSWORD);
 		loginPage.login(account);
 		
@@ -58,15 +53,12 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC03() {
-		HomePage homePage;
-		LoginPage loginPage;
 		Account account;
 		String actualMsg;
 		String expectedMsg;
 		
-		homePage = new HomePage();
 		homePage.open();
-		loginPage = homePage.gotoLoginPage();
+		homePage.gotoPage(MenuItem.LOGIN);
 		account = new Account(Constant.USERNAME,"gh");
 		loginPage.login(account);
 		
@@ -80,15 +72,12 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC04() {
-		HomePage homePage;
-		LoginPage loginPage;
 		Account account;
 		String actualMsg;
 		String expectedMsg;
 		
-		homePage = new HomePage();
 		homePage.open();
-		loginPage = homePage.gotoLoginPage();
+		homePage.gotoPage(MenuItem.LOGIN);
 		account = new Account(Constant.USERNAME,"gh");
 		loginPage.login(account);
 		
@@ -110,17 +99,14 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC05() {
-		HomePage homePage;
-		LoginPage loginPage;
 		Account account;
 		String actualMsg;
 		String expectedMsg;
 		String unActiveEmail = "zskolgxt@sharklasers.com";
 		String unActivePassword = "12345678";
 		
-		homePage = new HomePage();
 		homePage.open();
-		loginPage = homePage.gotoLoginPage();
+		homePage.gotoPage(MenuItem.LOGIN);
 		account = new Account(unActiveEmail,unActivePassword);
 		loginPage.login(account);
 		

@@ -4,6 +4,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import Constant.Constant;
+import Enums.MenuItem;
 import entity.Account;
 
 public class LogoutTest extends TestBase {
@@ -13,18 +14,14 @@ public class LogoutTest extends TestBase {
 	 */
 	@Test
 	public void TC06() {
-		HomePage homePage;
-		LoginPage loginPage;
 		Account account;
-		
-		homePage = new HomePage();
-		homePage.open();
-		loginPage = homePage.gotoLoginPage();
 		account = new Account(Constant.USERNAME,Constant.PASSWORD);
-		homePage = loginPage.login(account);
-		homePage.gotoFAQPage();
-		homePage.logout();
 		
+		homePage.open();
+		homePage.gotoPage(MenuItem.LOGIN);
+		homePage = loginPage.login(account);
+		faqPage = homePage.gotoPage(MenuItem.FAQ);
+		homePage.gotoPage(MenuItem.LOGOUT);;
 		Assert.assertTrue(!homePage.isLogoutDisplayed());
 	}
 

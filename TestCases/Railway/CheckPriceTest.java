@@ -3,15 +3,14 @@ package Railway;
 import org.testng.annotations.Test;
 
 import BookTicket.TicketPricePage;
+import Enums.MenuItem;
 
 public class CheckPriceTest extends TestBase{
 	
 	@Test
 	public void TC_CP01() {
-		HomePage homePage = new HomePage();
 		homePage.open();
-		TicketPricePage ticketPricePage = homePage.gotoTicketPricePage();
-		ticketPricePage.checkPrice();
+		homePage.gotoPage(MenuItem.TICKET_PRICE);
 	}
 
 }
