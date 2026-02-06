@@ -1,11 +1,10 @@
-package BookTicket;
+package Railway;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import Common.Utilities;
+import Common.ElementUtils;
 import Constant.Constant;
-import Railway.GeneralPage;
 
 public class TicketPricePage extends GeneralPage {
 	private final By _linkCheckPrice = By.xpath("//a[@href='TicketPricePage.cshtml?id1=6&id2=5']");
@@ -27,8 +26,7 @@ public class TicketPricePage extends GeneralPage {
 
 	
 	public TicketPricePage checkPrice() {
-		WebElement btn = Constant.WEBDRIVER.findElement(_linkCheckPrice);
-		Utilities.scrollToElement(btn);
+		ElementUtils.scrollToElement(_linkCheckPrice);
 		this.getCheckLink().click();
 		return new TicketPricePage();
 	}

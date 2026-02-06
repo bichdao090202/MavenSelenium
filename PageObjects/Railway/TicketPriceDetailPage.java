@@ -1,10 +1,9 @@
-package BookTicket;
+package Railway;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import Constant.Constant;
-import Railway.GeneralPage;
 
 public class TicketPriceDetailPage extends GeneralPage {
 

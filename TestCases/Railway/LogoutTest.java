@@ -33,7 +33,8 @@ public class LogoutTest extends TestBase {
 		Log.info("Step4 - Click on \"Log out\" tab");
 		homePage.gotoPage(MenuItem.LOGOUT);
 		
-		Log.info("Error message \"This email address is already in use.\" displays above the form.");
+//		?
+		Log.info("Verify that Home page displays. Log out\" tab is disappeared.");
 		Assert.assertFalse(homePage.isLogoutDisplayed());
 	}
 

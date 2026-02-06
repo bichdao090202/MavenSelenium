@@ -5,6 +5,7 @@ import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import Common.HelperUtil;
 import Constant.Constant;
 import Enums.MenuItem;
 import entity.Account;
@@ -20,6 +21,8 @@ public class LoginTest extends TestBase {
 		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);;
 		String actualMsg;
 		String expectedMsg  = String.format(Constant.MSG_WELCOME_USER, Constant.USERNAME);
+		GeneralPage generalPage;
+		boolean isHomePage;
 
 		Log.info("TC01 - User can log into Railway with valid username and password");
 		Log.info("Step1 - Navigate to QA Railway Website");
@@ -30,9 +33,12 @@ public class LoginTest extends TestBase {
 		
 		Log.info("Step3 - Enter valid Email and Password");
 		Log.info("Step4 - Click on \"Login\" button");
-		loginPage.login(account);
+		generalPage = loginPage.login(account);
 
 		Log.info("Verify that user is logged into Railway. Welcome user message is displayed.");
+		isHomePage = (generalPage instanceof HomePage);
+		Assert.assertTrue(isHomePage, "User log into Railway failed");
+		Log.info("Home page displays success");
 		actualMsg = loginPage.login(account).getWelcomeMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Welcome message is not displayed as expected");
 	}
@@ -58,7 +64,7 @@ public class LoginTest extends TestBase {
 		Log.info("Step4 - Click on \"Login\" button");
 		loginPage.login(account);
 
-		Log.info("Verify that user can't login and message " + Constant.MSG_PROBLEM_WITH_LOGIN + " appears.");
+		Log.info("Verify that user can't login and message " + expectedMsg + " appears.");
 		actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}
@@ -83,7 +89,7 @@ public class LoginTest extends TestBase {
 		Log.info("Step4 - Click on \"Login\" button");
 		loginPage.login(account);
 
-		Log.info("Verify that error message " + Constant.MSG_PROBLEM_WITH_LOGIN + " is displayed.");
+		Log.info("Verify that error message " + expectedMsg + " is displayed.");
 		actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}
@@ -108,7 +114,7 @@ public class LoginTest extends TestBase {
 		Log.info("Step4 - Click on \"Login\" button");
 		loginPage.login(account);
 
-		Log.info("Verify that " + Constant.MSG_INVALID_USERNAME_PASSWORD + " is shown");
+		Log.info("Verify that " + expectedMsg + " is shown");
 		actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 
@@ -118,7 +124,7 @@ public class LoginTest extends TestBase {
 		}
 
 		Log.info("Verify that user can't login and message " + Constant.MSG_RUN_OUT_OF_TRY_LOGIN + " appears.");
-		actualMsg = loginPage.getLblLoginErrorMessage().getText();
+		actualMsg = loginPage.getLoginErrorMessage();
 		expectedMsg = Constant.MSG_RUN_OUT_OF_TRY_LOGIN;
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}
@@ -131,7 +137,7 @@ public class LoginTest extends TestBase {
 		String actualMsg;
 		String expectedMsg = Constant.MSG_INVALID_USERNAME_PASSWORD;
 		String unActiveEmail = "zskolgxt@sharklasers.com";
-		String unActivePassword = "12345678";
+		String unActivePassword = HelperUtil.randomString();
 		Account account = new Account(unActiveEmail, unActivePassword);
 		
 		Log.info("TC05_User can't login with an account hasn't been activated");
@@ -145,7 +151,7 @@ public class LoginTest extends TestBase {
 		Log.info("Step4 - Click on \"Login\" button");
 		loginPage.login(account);
 
-		Log.info("Verify that user can't login and message " + Constant.MSG_INVALID_USERNAME_PASSWORD + " appears.");
+		Log.info("Verify that user can't login and message " + expectedMsg + " appears.");
 		actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}

@@ -7,8 +7,9 @@ public class Constant {
 	public static final String RAILWAY_URL = "http://saferailway.somee.com/Page/HomePage.cshtml";
 	public static final String USERNAME = "bchothngc@gmail.com";
 	public static final String PASSWORD = "12345678";
-	public static final String FAKEEMAILWEBPATH = "https://www.guerrillamail.com/";
-	public static final int TIMEOUT = 5;
+	public static final String INVALID_PASSWORD = "!S2";
+	public static final String FAKE_EMAIL_WEB_URL = "https://www.guerrillamail.com/";
+	public static final int TIMEOUT = 20;
 	
 	
 	
@@ -23,6 +24,10 @@ public class Constant {
     public static final String MSG_REGISTER_FAILED_EMAIL_USED = "This email address is already in use.";
     public static final String MSG_PASSWORD_FIELD = "Invalid password length";
     public static final String MSG_PID_FIELD = "Invalid ID length";
+    public static final String MSG_REGISTER_THANK_YOU = "Thank you for registering your account";
+    public static final String MSG_REGISTER_SUCCESS = "Registration Confirmed! You can now log in to the site.";
+    public static final String MSG_RESET_PASSWORD_SUCCESS = "Password changed! Click here to login.";
+    public static final String MSG_RESET_PASSWORD_ERROR = "The new password cannot be the same with the current password";
     
     
 }

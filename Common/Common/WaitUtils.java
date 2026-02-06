@@ -3,6 +3,7 @@ package Common;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -45,5 +46,17 @@ public class WaitUtils {
                 ExpectedConditions.presenceOfElementLocated(locator)
         );
     }
+	
+	public static void waitForPageLoad(int seconds) {
+		new WebDriverWait(Constant.WEBDRIVER, Duration.ofSeconds(10))
+	    .until(driver -> 
+	        "complete".equals(
+	            (String) ((JavascriptExecutor) driver)
+	                .executeScript("return document.readyState")
+	        )
+	    );
+	}
+	
+	   
 
 }

@@ -1,10 +1,8 @@
 package Railway;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
-import Common.Utilities;
-import Constant.Constant;
+import Common.ElementUtils;
 import entity.Account;
 
 public class RegisterPage extends GeneralPage {
@@ -19,94 +17,33 @@ public class RegisterPage extends GeneralPage {
 	private final By _lblSuccessMsg = By.xpath("//div[@id='content']");
 	private final By _lblThankYouMsg = By.xpath("//h1");
 	
-	public WebElement getTxtUsername() {
-		return Constant.WEBDRIVER.findElement(_txtEmail);
-	}
-
-	public WebElement getTxtPassword() {
-		return Constant.WEBDRIVER.findElement(_txtPassword);
-	}
-	
-	public WebElement getTxtConfirmPassword() {
-		return Constant.WEBDRIVER.findElement(_txtConfirmPassword);
-	}
-	
-	public WebElement getTxtPid() {
-		return Constant.WEBDRIVER.findElement(_txtPid);
-	}
-	
-	public WebElement getBtnRegister() {
-		return Constant.WEBDRIVER.findElement(_btnRegister);
-	}
-	
-	public void setUsername(String username) {
-		this.getTxtUsername().sendKeys(username);
-	}
-	
-	public void setPassword(String password) {
-		this.getTxtPassword().sendKeys(password);
-	}
-	
-	public void setConfirmPassword(String password) {
-		this.getTxtConfirmPassword().sendKeys(password);
-	}
-	
-	public void setPid(String pid) {
-		this.getTxtPid().sendKeys(pid);
-	}
-	
-	public void clickRegister() {
-		this.getBtnRegister().click();
-	}
-	
-	public WebElement getLblFormRegisterErrorMessage() {
-		return Constant.WEBDRIVER.findElement(_lblRegisterErrorMsg);
-	}
-	
 	public String getFormRegisterErrorMessage() {
-		
-		return this.getLblFormRegisterErrorMessage().getText();
-	}
-	
-	public WebElement getLblPasswordRegisterErrorMessage() {
-		return Constant.WEBDRIVER.findElement(_lblPasswordRegisterErrorMsg);
+		return ElementUtils.getElementText(_lblRegisterErrorMsg);
 	}
 	
 	public String getPasswordRegisterErrorMessage() {
-		return this.getLblPasswordRegisterErrorMessage().getText();
-	}
-	
-	public WebElement getLblPidRegisterErrorMessage() {
-		return Constant.WEBDRIVER.findElement(_lblPidRegisterErrorMsg);
+		return ElementUtils.getElementText(_lblPasswordRegisterErrorMsg);
 	}
 	
 	public String getPidRegisterErrorMessage() {
-		return this.getLblPidRegisterErrorMessage().getText();
-	}
-	
-	public WebElement getLblSuccessMsg() {
-		return Constant.WEBDRIVER.findElement(_lblSuccessMsg);
+		return ElementUtils.getElementText(_lblPidRegisterErrorMsg);
 	}
 	
 	public String getSuccessMessage() {
-		return getLblSuccessMsg().getText();
-	}
-	
-	public WebElement getLblThankYouMsg() {
-		return Constant.WEBDRIVER.findElement(_lblThankYouMsg);
+		return ElementUtils.getElementText(_lblSuccessMsg);
 	}
 	
 	public String getThankYouMessage() {
-		return getLblThankYouMsg().getText();
+		return ElementUtils.getElementText(_lblThankYouMsg);
 	}
 	
 	public HomePage createAccount(Account account) {
-		Utilities.scrollToElement(getBtnRegister());
-		this.getTxtUsername().sendKeys(account.getEmail());
-		this.getTxtPassword().sendKeys(account.getPassword());
-		this.getTxtConfirmPassword().sendKeys(account.getPassword());
-		this.getTxtPid().sendKeys(account.getPid());
-		this.getBtnRegister().click();
+		ElementUtils.scrollToElement(_btnRegister);
+		ElementUtils.enter(_txtEmail, account.getEmail());
+		ElementUtils.enter(_txtPassword, account.getPassword());
+		ElementUtils.enter(_txtConfirmPassword, account.getPassword());
+		ElementUtils.enter(_txtPid, account.getPid());
+		ElementUtils.clickElement(_btnRegister);
 		return new HomePage();
 	}
 

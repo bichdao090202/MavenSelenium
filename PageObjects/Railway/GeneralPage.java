@@ -3,11 +3,10 @@ package Railway;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import BookTicket.BookTicketPage;
-import BookTicket.TicketPricePage;
-import Common.Utilities;
+import Common.ElementUtils;
 import Constant.Constant;
 import Enums.MenuItem;
+import FakeEmail.FakeEmailPage;
 
 public abstract class GeneralPage {
 	private String menuTab = "//div[@id='menu']//li/a[span[text()='%s']]";
@@ -20,7 +19,7 @@ public abstract class GeneralPage {
 	}
 
 	public String getWelcomeMessage() {
-		return this.getLbWelcomeMessage().getText();
+		return ElementUtils.getElementText(lbWelcomeMessage);
 	}
 
 	protected WebElement getMenuItem(MenuItem item) {
@@ -60,7 +59,6 @@ public abstract class GeneralPage {
 		} catch (Exception e) {
 			return false;
 		}
-		
 	}
 
 }
