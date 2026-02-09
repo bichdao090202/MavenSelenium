@@ -53,5 +53,43 @@ public class BookTicketTest extends TestBase {
 		Log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
 		bookingResultPage.checkTicket(ticket);
 	}
+	
+	/**
+	 * User can book many tickets at a time
+	 */
+	@Test
+	public void TC13_BookManyTicket() {
+		String actualMsg;
+		String expectedMsg  = Constant.BOOK_TICKET_SUCCESS;
+		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(25),RailwayStation.NHA_TRANG, RailwayStation.SAI_GON, SeatType.SOFT_SEAT_AIR_CONDITIONER, 5);
+
+		Log.info("Pre-condition: an actived account is existing");
+		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
+		
+		Log.info("TC13 - User can book many tickets at a time");
+		Log.info("Step1 - Navigate to QA Railway Website");
+		homePage.open();
+		
+		Log.info("Step2 -  Login with a valid account");
+		homePage.gotoPage(MenuItem.LOGIN);
+		generalPage = loginPage.login(account);
+		
+		Log.info("Step3 - Click on \"Book ticket\" tab");
+		bookTicketPage = homePage.gotoPage(MenuItem.BOOK_TICKET);
+		
+		Log.info("Step4 - Select the next 25 days from \"Depart date\"");
+		Log.info("Step5 - Select \"Nha Trang\" for \"Depart from\" and \"Sài Gòn\" for \"Arrive at\".");
+		Log.info("Step6 - Select \"Soft seat with air conditioner\" for \"Seat type\"");
+		Log.info("Step7 - Select \"5\" for \"Ticket amount\"");
+		Log.info("Step8 - Click on \"Book ticket\" button");
+		bookingResultPage = bookTicketPage.setTicket(ticket);
+
+		Log.info("Verify that Message " + expectedMsg + " displays.");
+		actualMsg = bookingResultPage.getTitlePage();
+		Assert.assertEquals(actualMsg, expectedMsg, "Title is not displayed as expected");
+		
+		Log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
+		bookingResultPage.checkTicket(ticket);
+	}
 
 }

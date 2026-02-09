@@ -7,7 +7,7 @@
         <methods>
           <include name="beforeMethod"/>
           <include name="afterMethod"/>
-          <include name="TC11_BookTicket"/>
+          <include name="TC13_BookManyTicket"/>
         </methods>
       </class> <!-- Railway.BookTicketTest -->
     </classes>
