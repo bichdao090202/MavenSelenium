@@ -100,7 +100,7 @@ public class ResetPasswordTest extends TestBase {
 		fakeEmailPage.clickConfirmEmail(email);
 		BrowserUtils.switchToLatestWindow();
 		
-		Log.info("TC10 - Reset password shows error if the new password is same as current");
+		Log.info("TC11 - Reset password shows error if the new password and confirm password doesn't match");
 		Log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
@@ -135,7 +135,6 @@ public class ResetPasswordTest extends TestBase {
 		Log.info("Error message " + expectedConfirmPasswordError + " displays next to the confirm password field.");
 		actualConfirmPasswordError = setPasswordPage.getMessageError();
 		Assert.assertEquals(actualMsgForm.trim(), expectedConfirmPasswordError.trim(), "Confirm password error message is not displayed as expected");
-	
 	}
 
 }

@@ -1,0 +1,57 @@
+package Railway;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import Common.DateTimeUtils;
+import Constant.Constant;
+import Enums.MenuItem;
+import Enums.RailwayStation;
+import Enums.SeatType;
+import entity.Account;
+import entity.Ticket;
+
+public class BookTicketTest extends TestBase {
+	private static final Logger Log = LogManager.getLogger(LoginPage.class);
+
+	/**
+	 * User can book 1 ticket at a time
+	 */
+	@Test
+	public void TC12_BookTicket() {
+		String actualMsg;
+		String expectedMsg  = Constant.BOOK_TICKET_SUCCESS;
+		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(2),RailwayStation.NHA_TRANG, RailwayStation.HUE, SeatType.SOFT_BED_AIR_CONDITIONER, 1);
+
+		Log.info("Pre-condition: an actived account is existing");
+		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
+		
+		Log.info("TC12 - User can book 1 ticket at a time");
+		Log.info("Step1 - Navigate to QA Railway Website");
+		homePage.open();
+		
+		Log.info("Step2 -  Login with a valid account");
+		homePage.gotoPage(MenuItem.LOGIN);
+		generalPage = loginPage.login(account);
+		
+		Log.info("Step3 - Click on \"Book ticket\" tab");
+		bookTicketPage = homePage.gotoPage(MenuItem.BOOK_TICKET);
+		
+		Log.info("Step4 - Select the next 2 days from \"Depart date\"");
+		Log.info("Step5 - Select Depart from \"Nha Trang\" and Arrive at \"Huế\"");
+		Log.info("Step6 - Select \"Soft bed with air conditioner\" for \"Seat type\"");
+		Log.info("Step7 - Select \"1\" for \"Ticket amount\"");
+		Log.info("Step8 - Click on \"Book ticket\" button");
+		bookingResultPage = bookTicketPage.setTicket(ticket);
+
+		Log.info("Verify that Message " + expectedMsg + " displays.");
+		actualMsg = bookingResultPage.getTitlePage();
+		Assert.assertEquals(actualMsg, expectedMsg, "Title is not displayed as expected");
+		
+		Log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
+		bookingResultPage.checkTicket(ticket);
+	}
+
+}

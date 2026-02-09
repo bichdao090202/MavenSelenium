@@ -10,6 +10,7 @@ public class Constant {
 	public static final String INVALID_PASSWORD = "!S2";
 	public static final String FAKE_EMAIL_WEB_URL = "https://www.guerrillamail.com/";
 	public static final int TIMEOUT = 25;
+	public static final String DATE_FORMAT = "M/dd/yyyy";
 	
 	
 	
@@ -30,6 +31,8 @@ public class Constant {
     public static final String MSG_RESET_PASSWORD_SAME_PASSWORD_ERROR = "The new password cannot be the same with the current password";
     public static final String MSG_RESET_PASSWORD_FAILED_MESSAGE = "Could not reset password. Please correct the errors and try again.";
     public static final String MSG_RESET_PASSWORD_CONFIRM_PASSWORD_NOT_MATCH_ERROR = "The password confirmation did not match the new password.";
+    
+    public static final String BOOK_TICKET_SUCCESS = "Ticket booked successfully!";
     
     
 }

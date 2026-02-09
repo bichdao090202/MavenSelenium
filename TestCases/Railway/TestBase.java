@@ -7,7 +7,7 @@ import org.testng.annotations.BeforeMethod;
 import Constant.Constant;
 import FakeEmail.FakeEmailPage;
 
-public class TestBase {
+public abstract class TestBase {
 	FakeEmailPage fakeEmailPage = new FakeEmailPage();
 	FAQPage faqPage = new FAQPage();
 	HomePage homePage = new HomePage();
@@ -15,6 +15,12 @@ public class TestBase {
 	RegisterPage registerPage = new RegisterPage();
 	ResetPasswordPage resetPasswordPage = new ResetPasswordPage();
 	SetPasswordPage setPasswordPage = new SetPasswordPage();
+	BookTicketPage bookTicketPage = new BookTicketPage();
+	TicketPricePage ticketPricePage = new TicketPricePage();
+	TicketPriceDetailPage ticketPriceDetailPage = new TicketPriceDetailPage();
+	BookingResultPage bookingResultPage = new BookingResultPage();
+	GeneralPage generalPage = new GeneralPage() {
+	};
 	
 	@BeforeMethod
 	public void beforeMethod() {

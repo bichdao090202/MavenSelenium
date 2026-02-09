@@ -32,10 +32,10 @@ public class WaitUtils {
 		return locator;
 	}
 	
-	public static void waitUntilStale(WebElement element) {
+	public static void waitUntilStale(By locator) {
 		try {
 			WebDriverWait wait = new WebDriverWait(Constant.WEBDRIVER, Duration.ofSeconds(Constant.TIMEOUT));
-			wait.until(ExpectedConditions.stalenessOf(element));
+			wait.until(ExpectedConditions.stalenessOf(Constant.WEBDRIVER.findElement(locator)));
 		} catch (Exception e) {
 
 		}
