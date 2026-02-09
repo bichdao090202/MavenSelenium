@@ -2,41 +2,32 @@
 <testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-02-09T10:03:32 GMT+07:00" name="Default suite" finished-at="2026-02-09T10:05:06 GMT+07:00" duration-ms="93291">
+  <suite started-at="2026-02-09T10:43:34 GMT+07:00" name="Default suite" finished-at="2026-02-09T10:44:09 GMT+07:00" duration-ms="34715">
     <groups>
     </groups>
-    <test started-at="2026-02-09T10:03:32 GMT+07:00" name="Default test" finished-at="2026-02-09T10:05:06 GMT+07:00" duration-ms="93291">
+    <test started-at="2026-02-09T10:43:34 GMT+07:00" name="Default test" finished-at="2026-02-09T10:44:09 GMT+07:00" duration-ms="34715">
       <class name="Railway.ResetPasswordTest">
-        <test-method is-config="true" signature="beforeMethod()[pri:0, instance:Railway.ResetPasswordTest@39b43d60]" started-at="2026-02-09T10:03:32 GMT+07:00" name="beforeMethod" finished-at="2026-02-09T10:03:35 GMT+07:00" duration-ms="2972" status="PASS">
+        <test-method is-config="true" signature="beforeMethod()[pri:0, instance:Railway.ResetPasswordTest@44be0077]" started-at="2026-02-09T10:43:34 GMT+07:00" name="beforeMethod" finished-at="2026-02-09T10:43:36 GMT+07:00" duration-ms="2081" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="TC10()[pri:0, instance:Railway.ResetPasswordTest@39b43d60]" started-at="2026-02-09T10:03:35 GMT+07:00" name="TC10" finished-at="2026-02-09T10:05:06 GMT+07:00" duration-ms="90262" status="FAIL">
+        <test-method signature="TC11()[pri:0, instance:Railway.ResetPasswordTest@44be0077]" started-at="2026-02-09T10:43:36 GMT+07:00" name="TC11" finished-at="2026-02-09T10:44:09 GMT+07:00" duration-ms="32587" status="FAIL">
           <exception class="org.openqa.selenium.TimeoutException">
             <message>
-              <![CDATA[Expected condition failed: waiting for visibility of element found by By.xpath: //p[@class='message error LoginForm'], but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//p[@class='message error LoginForm']"}.
-(tried for 25 seconds with 500 milliseconds interval)
-Build info: version: '4.40.0', revision: 'b3333f1'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.1'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 141.0.7390.66, chrome: {chromedriverVersion: 141.0.7390.122 (b477534e7e1..., userDataDir: C:\Users\DELL\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52027}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52027/devtoo..., se:cdpVersion: 141.0.7390.66, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 85becb24efdcc0a45b45a6ddc0df2e83]]>
+              <![CDATA[Expected condition failed: waiting for element found by By.id: inbox-id to be clickable, but the element null.
+(tried for 25 seconds with 500 milliseconds interval)]]>
             </message>
             <full-stacktrace>
-              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //p[@class='message error LoginForm'], but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//p[@class='message error LoginForm']"}.
+              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.id: inbox-id to be clickable, but the element null.
 (tried for 25 seconds with 500 milliseconds interval)
-Build info: version: '4.40.0', revision: 'b3333f1'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.1'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 141.0.7390.66, chrome: {chromedriverVersion: 141.0.7390.122 (b477534e7e1..., userDataDir: C:\Users\DELL\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52027}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52027/devtoo..., se:cdpVersion: 141.0.7390.66, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 85becb24efdcc0a45b45a6ddc0df2e83
 at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
 at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:231)
-at Common.WaitUtils.waitForVisible(WaitUtils.java:31)
-at Common.WaitUtils.waitForVisible(WaitUtils.java:26)
-at Common.ElementUtils.getElementText(ElementUtils.java:21)
-at Railway.LoginPage.getLoginErrorMessage(LoginPage.java:16)
-at Railway.ResetPasswordTest.TC10(ResetPasswordTest.java:73)
+at Common.WaitUtils.waitForClickable(WaitUtils.java:21)
+at Common.WaitUtils.waitForClickable(WaitUtils.java:16)
+at Common.ElementUtils.clickElement(ElementUtils.java:47)
+at FakeEmail.FakeEmailPage.setEmail(FakeEmailPage.java:28)
+at FakeEmail.FakeEmailPage.clickResetPasswordEmailAndReturnToken(FakeEmailPage.java:40)
+at Railway.ResetPasswordTest.TC11(ResetPasswordTest.java:120)
 at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
 at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
@@ -63,13 +54,37 @@ at org.testng.TestNG.run(TestNG.java:1079)
 at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
 at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+Caused by: org.openqa.selenium.NoSuchWindowException: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=141.0.7390.66)
+Build info: version: '4.40.0', revision: 'b3333f1'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [10580161174ebf71550ce6d00e941f90, findElement {value=inbox-id, using=id}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 141.0.7390.66, chrome: {chromedriverVersion: 141.0.7390.122 (b477534e7e1..., userDataDir: C:\Users\DELL\AppData\Local...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56952}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56952/devtoo..., se:cdpVersion: 141.0.7390.66, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 10580161174ebf71550ce6d00e941f90
+at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:169)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:142)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:223)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:601)
+at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:166)
+at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:60)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:424)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:418)
+at org.openqa.selenium.support.ui.ExpectedConditions$22.apply(ExpectedConditions.java:758)
+at org.openqa.selenium.support.ui.ExpectedConditions$22.apply(ExpectedConditions.java:751)
+at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:207)
+... 32 more
 ]]>
             </full-stacktrace>
           </exception> <!-- org.openqa.selenium.TimeoutException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- TC10 -->
-        <test-method is-config="true" signature="afterMethod()[pri:0, instance:Railway.ResetPasswordTest@39b43d60]" started-at="2026-02-09T10:05:06 GMT+07:00" name="afterMethod" finished-at="2026-02-09T10:05:06 GMT+07:00" duration-ms="1" status="PASS">
+        </test-method> <!-- TC11 -->
+        <test-method is-config="true" signature="afterMethod()[pri:0, instance:Railway.ResetPasswordTest@44be0077]" started-at="2026-02-09T10:44:09 GMT+07:00" name="afterMethod" finished-at="2026-02-09T10:44:09 GMT+07:00" duration-ms="1" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->

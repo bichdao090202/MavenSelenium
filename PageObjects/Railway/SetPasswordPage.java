@@ -29,9 +29,9 @@ public class SetPasswordPage extends GeneralPage {
 		return ElementUtils.getElementProperty(_txtResetToken, "value");
 	}
 	
-	public void setNewPassword(String newPassword) {
+	public void setNewPassword(String newPassword, String confirmPassword) {
 		ElementUtils.enter(_txtNewPassword, newPassword);
-		ElementUtils.enter(_txtConfirmPassword, newPassword);
+		ElementUtils.enter(_txtConfirmPassword, confirmPassword);
 		ElementUtils.clickElement(_btnSubmit);
 	}
 

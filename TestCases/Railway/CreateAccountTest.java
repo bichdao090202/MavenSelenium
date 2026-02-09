@@ -47,7 +47,7 @@ public class CreateAccountTest extends TestBase {
 	 * User can't create account while password and PID fields are empty
 	 */
 	@Test
-	public void TC08() {
+	public void TC08_CreateAccountWithEmptyPasswordAndPID() {
 		Account account = new Account(HelperUtil.randomEmail(), "", "");
 		String actualFormErrorMsg;
 		String expectedFormErrorMsg = Constant.MSG_REGISTER_FAILED;
@@ -87,7 +87,7 @@ public class CreateAccountTest extends TestBase {
 	 * User create and activate account
 	 */
 	@Test
-	public void TC09() {
+	public void TC09_CreateAndActiveAccount() {
 		String password = HelperUtil.randomString();
 		String pid = HelperUtil.randomNumber(8);
 		String actualMsg;

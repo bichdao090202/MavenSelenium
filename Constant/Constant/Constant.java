@@ -27,7 +27,9 @@ public class Constant {
     public static final String MSG_REGISTER_THANK_YOU = "Thank you for registering your account";
     public static final String MSG_REGISTER_SUCCESS = "Registration Confirmed! You can now log in to the site.";
     public static final String MSG_RESET_PASSWORD_SUCCESS = "Password changed! Click here to login.";
-    public static final String MSG_RESET_PASSWORD_ERROR = "The new password cannot be the same with the current password";
+    public static final String MSG_RESET_PASSWORD_SAME_PASSWORD_ERROR = "The new password cannot be the same with the current password";
+    public static final String MSG_RESET_PASSWORD_FAILED_MESSAGE = "Could not reset password. Please correct the errors and try again.";
+    public static final String MSG_RESET_PASSWORD_CONFIRM_PASSWORD_NOT_MATCH_ERROR = "The password confirmation did not match the new password.";
     
     
 }

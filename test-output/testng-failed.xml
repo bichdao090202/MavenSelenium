@@ -6,8 +6,8 @@
       <class name="Railway.ResetPasswordTest">
         <methods>
           <include name="beforeMethod"/>
-          <include name="TC10"/>
           <include name="afterMethod"/>
+          <include name="TC11"/>
         </methods>
       </class> <!-- Railway.ResetPasswordTest -->
     </classes>
