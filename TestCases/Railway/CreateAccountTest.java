@@ -101,9 +101,8 @@ public class CreateAccountTest extends TestBase {
 		Log.info("TC09 - User create and activate account");
 		Log.info("Step1 - Navigate to QA Railway Website");
 		try {
-			Thread.sleep(Duration.ofSeconds(2));
+			Thread.sleep(Duration.ofSeconds(3));
 		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		homePage.open();

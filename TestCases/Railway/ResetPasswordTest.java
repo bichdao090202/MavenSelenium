@@ -1,6 +1,5 @@
 package Railway;
 
-import java.time.Duration;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -26,11 +25,13 @@ public class ResetPasswordTest extends TestBase {
 		String email = HelperUtil.randomEmail("@sharklasers.com");
 		Account account = new Account(email, password, pid);
 		String newPassword = HelperUtil.randomNumber(8);
-//		Account account = new Account(Constant.USERNAME,Constant.PASSWORD,"");
+//		Account account = new Account("830315f1@sharklasers.com","2ef821df","49295105");
 		System.out.println(account);
 		System.out.println(newPassword);
 		String actualMsg;
 		String expectedMsg = Constant.MSG_RESET_PASSWORD_ERROR;
+		String expectedResetPasswordToken;
+		String actualResetPasswordToken;
 		
 		Log.info("Prepare for pre-condition: an actived account is existing");
 		homePage.open();
@@ -57,10 +58,12 @@ public class ResetPasswordTest extends TestBase {
 
 		Log.info("Step6 - Open email with subject contaning \"Please reset your password\" and the email of the account at step 3");
 		Log.info("Step7 - Click on reset link");
-		fakeEmailPage.clickResetPasswordEmail(email);
+		expectedResetPasswordToken = fakeEmailPage.clickResetPasswordEmailAndReturnToken(account.getEmail());
 		
-//		Log.info("Vefiry redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token");
-//		Assert.assertNotEquals(setPasswordPage.getResetToken(), "", "Reset password token is empty");
+		Log.info("Vefiry redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token");
+		BrowserUtils.switchToWindowByTitle("Safe Railway - Password Reset");
+		actualResetPasswordToken = setPasswordPage.getResetToken();
+		Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token is not displayed as expected");
 		
 		Log.info("Step8 - Input same password into 2 fields  \"new password\" and \"confirm password\"");
 		Log.info("Step9 - Click Reset Password");

@@ -9,7 +9,7 @@ public class Constant {
 	public static final String PASSWORD = "12345678";
 	public static final String INVALID_PASSWORD = "!S2";
 	public static final String FAKE_EMAIL_WEB_URL = "https://www.guerrillamail.com/";
-	public static final int TIMEOUT = 20;
+	public static final int TIMEOUT = 25;
 	
 	
 	

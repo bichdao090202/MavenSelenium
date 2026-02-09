@@ -1,8 +1,14 @@
 package FakeEmail;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import Common.ElementUtils;
+import Common.WaitUtils;
+import Constant.Constant;
 import Railway.SetPasswordPage;
 
 public class FakeEmailPage {
@@ -15,7 +21,7 @@ public class FakeEmailPage {
 	private final By _linkResetPassword = By.xpath("//a[contains(@href,'/Account/PasswordReset')]");
 	
 	public String getFakeEmail() {
-		return ElementUtils.getElementText(_btnSetEmail) + "@sharklasers.com";
+		return ElementUtils.getElementText(_lblEmail) + "@sharklasers.com";
 	}
 	
 	public void setEmail(String email) {
@@ -30,10 +36,31 @@ public class FakeEmailPage {
 		ElementUtils.clickElement(_linkConfirm);
 	}
 	
-	public void clickResetPasswordEmail(String email) {
+	public String clickResetPasswordEmailAndReturnToken(String email) {
 		setEmail(email);
 		ElementUtils.clickElement(_tdEmailResetPassword);
+		String resetPasswordToken = getResetToken();
 		ElementUtils.clickElement(_linkResetPassword);
+		return resetPasswordToken;
 	}
+	
+	public static String extractResetToken(String emailBodyText) {
+	    Pattern pattern = Pattern.compile("The token is:\\s*([A-Za-z0-9+/=]+)");
+	    Matcher matcher = pattern.matcher(emailBodyText);
+
+	    if (matcher.find()) {
+	        return matcher.group(1);
+	    }
+	    return null;
+	}
+	
+	public String getResetToken() {
+		WaitUtils.waitForVisible(By.cssSelector(".email_body"));
+		WebElement emailBody = Constant.WEBDRIVER.findElement(By.cssSelector(".email_body"));
+		String bodyText = emailBody.getText();
+		String token = extractResetToken(bodyText);
+		return token;
+	}
+
 
 }

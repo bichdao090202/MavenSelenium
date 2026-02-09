@@ -11,7 +11,7 @@ public class SetPasswordPage extends GeneralPage {
 	private final By _lblMessageSuccess = By.className("success");
 	private final By _lblMessageError = By.className("error");
 	private final By _titleResetPasswodForm = By.xpath("//*[contains(text(),'Password Change Form')]");
-	private final By _txtResetToken = By.xpath("//input[@id='resetToken']");
+	private final By _txtResetToken = By.xpath("//input[@title='Password reset token']");
 	
 	public String getMessageError() {
 		return ElementUtils.getElementText(_lblMessageError);
@@ -26,7 +26,7 @@ public class SetPasswordPage extends GeneralPage {
 	}
 	
 	public String getResetToken() {
-		return ElementUtils.getElementText(_txtResetToken);
+		return ElementUtils.getElementProperty(_txtResetToken, "value");
 	}
 	
 	public void setNewPassword(String newPassword) {
