@@ -43,6 +43,8 @@ public abstract class GeneralPage {
 			return (T) new FAQPage();
 		case HOME:
 			return (T) new HomePage();
+		case TIMETABLE:
+			return (T) new TimeTablePage();
 		default:
 			return (T) new HomePage() ;
 		}

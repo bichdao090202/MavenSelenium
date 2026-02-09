@@ -19,6 +19,7 @@ public abstract class TestBase {
 	TicketPricePage ticketPricePage = new TicketPricePage();
 	TicketPriceDetailPage ticketPriceDetailPage = new TicketPriceDetailPage();
 	BookingResultPage bookingResultPage = new BookingResultPage();
+	TimeTablePage timeTablePage = new TimeTablePage();
 	GeneralPage generalPage = new GeneralPage() {
 	};
 	

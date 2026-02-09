@@ -6,8 +6,8 @@
       <class name="Railway.BookTicketTest">
         <methods>
           <include name="beforeMethod"/>
+          <include name="TC14_CheckTicketPrice"/>
           <include name="afterMethod"/>
-          <include name="TC13_BookManyTicket"/>
         </methods>
       </class> <!-- Railway.BookTicketTest -->
     </classes>

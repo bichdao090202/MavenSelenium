@@ -32,7 +32,7 @@ public class BookTicketTest extends TestBase {
 		Log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
-		Log.info("Step2 -  Login with a valid account");
+		Log.info("Step2 - Login with a valid account");
 		homePage.gotoPage(MenuItem.LOGIN);
 		generalPage = loginPage.login(account);
 		
@@ -70,7 +70,7 @@ public class BookTicketTest extends TestBase {
 		Log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
-		Log.info("Step2 -  Login with a valid account");
+		Log.info("Step2 - Login with a valid account");
 		homePage.gotoPage(MenuItem.LOGIN);
 		generalPage = loginPage.login(account);
 		
@@ -90,6 +90,42 @@ public class BookTicketTest extends TestBase {
 		
 		Log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
 		bookingResultPage.checkTicket(ticket);
+	}
+	
+	/**
+	 * User can check price of ticket from Timetable
+	 */
+	@Test
+	public void TC14_CheckTicketPrice() {
+		String expectedTicketPageTitle = "Ticket Price";
+		RailwayStation depart = RailwayStation.DA_NANG;
+		RailwayStation arrive = RailwayStation.SAI_GON;
+		String expectedTicketTableTitle = String.format(Constant.TICKET_TITLE_TABLE_FORMAT, depart.getValue(), arrive.getValue());
+		
+		Log.info("Pre-condition: an actived account is existing");
+		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
+		
+		Log.info("TC14 - User can check price of ticket from Timetable");
+		Log.info("Step1 - Navigate to QA Railway Website");
+		homePage.open();
+		
+		Log.info("Step2 - Login with a valid account");
+		homePage.gotoPage(MenuItem.LOGIN);
+		generalPage = loginPage.login(account);
+		
+		Log.info("Step3 - Click on \"Timetable\" tab");
+		timeTablePage = homePage.gotoPage(MenuItem.TIMETABLE);
+		
+		Log.info("Step4 - Click on \"check price\" link of the route from " + depart.getValue() + " to "+ arrive.getValue());
+		timeTablePage.checkPriceByStation(depart, arrive);
+		
+		Log.info("Verify that \"Ticket Price\" page is loaded.");
+		Assert.assertEquals(ticketPricePage.getPageTitle(), expectedTicketPageTitle);
+		
+		Log.info("Verify that Ticket table shows" + expectedTicketTableTitle);
+		Assert.assertEquals(ticketPricePage.getTableTitle(), expectedTicketTableTitle);
+		
+//		Log.info("Verify that Price for each seat displays correctly");
 	}
 
 }
