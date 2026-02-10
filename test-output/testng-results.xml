@@ -2,20 +2,20 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-02-10T10:27:10 GMT+07:00" name="Default suite" finished-at="2026-02-10T10:28:27 GMT+07:00" duration-ms="77027">
+  <suite started-at="2026-02-10T15:40:47 GMT+07:00" name="Default suite" finished-at="2026-02-10T15:40:48 GMT+07:00" duration-ms="489">
     <groups>
     </groups>
-    <test started-at="2026-02-10T10:27:10 GMT+07:00" name="Default test" finished-at="2026-02-10T10:28:27 GMT+07:00" duration-ms="77027">
+    <test started-at="2026-02-10T15:40:47 GMT+07:00" name="Default test" finished-at="2026-02-10T15:40:48 GMT+07:00" duration-ms="489">
       <class name="Railway.BookTicketTest">
-        <test-method is-config="true" signature="beforeMethod()[pri:0, instance:Railway.BookTicketTest@3fce8fd9]" started-at="2026-02-10T10:27:10 GMT+07:00" name="beforeMethod" finished-at="2026-02-10T10:27:12 GMT+07:00" duration-ms="1636" status="PASS">
+        <test-method is-config="true" signature="beforeMethod()[pri:0, instance:Railway.BookTicketTest@5f0fd5a0]" started-at="2026-02-10T15:40:47 GMT+07:00" name="beforeMethod" finished-at="2026-02-10T15:40:47 GMT+07:00" duration-ms="6" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="TC15_BookTicketFromTimeTable()[pri:0, instance:Railway.BookTicketTest@3fce8fd9]" started-at="2026-02-10T10:27:12 GMT+07:00" name="TC15_BookTicketFromTimeTable" finished-at="2026-02-10T10:28:27 GMT+07:00" duration-ms="75355" status="PASS">
+        <test-method signature="TC_Read_Route_Price()[pri:0, instance:Railway.BookTicketTest@5f0fd5a0]" started-at="2026-02-10T15:40:47 GMT+07:00" name="TC_Read_Route_Price" finished-at="2026-02-10T15:40:48 GMT+07:00" duration-ms="449" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- TC15_BookTicketFromTimeTable -->
-        <test-method is-config="true" signature="afterMethod()[pri:0, instance:Railway.BookTicketTest@3fce8fd9]" started-at="2026-02-10T10:28:27 GMT+07:00" name="afterMethod" finished-at="2026-02-10T10:28:27 GMT+07:00" duration-ms="1" status="PASS">
+        </test-method> <!-- TC_Read_Route_Price -->
+        <test-method is-config="true" signature="afterMethod()[pri:0, instance:Railway.BookTicketTest@5f0fd5a0]" started-at="2026-02-10T15:40:48 GMT+07:00" name="afterMethod" finished-at="2026-02-10T15:40:48 GMT+07:00" duration-ms="0" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->

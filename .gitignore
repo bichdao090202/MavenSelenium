@@ -34,3 +34,6 @@ Thumbs.db
 # =========================
 *~
 *.swp
+
+# TestNG output
+test-output/

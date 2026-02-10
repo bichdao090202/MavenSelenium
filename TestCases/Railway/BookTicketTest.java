@@ -1,5 +1,8 @@
 package Railway;
 
+import java.io.IOException;
+import java.util.List;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
@@ -10,7 +13,9 @@ import Constant.Constant;
 import Enums.MenuItem;
 import Enums.RailwayStation;
 import Enums.SeatType;
+import data.RoutePriceExcelReader;
 import entity.Account;
+import entity.RoutePrice;
 import entity.Ticket;
 
 public class BookTicketTest extends TestBase {
@@ -171,5 +176,5 @@ public class BookTicketTest extends TestBase {
 		Log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
 		bookingResultPage.checkTicket(ticket);
 	}
-
+	
 }

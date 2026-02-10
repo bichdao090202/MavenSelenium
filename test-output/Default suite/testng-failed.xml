@@ -6,7 +6,7 @@
       <class name="Railway.BookTicketTest">
         <methods>
           <include name="beforeMethod"/>
-          <include name="TC15_BookTicketFromTimeTable"/>
+          <include name="TC_Read_Route_Price"/>
           <include name="afterMethod"/>
         </methods>
       </class> <!-- Railway.BookTicketTest -->

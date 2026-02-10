@@ -25,8 +25,8 @@ public abstract class TestBase {
 	
 	@BeforeMethod
 	public void beforeMethod() {
-		Constant.WEBDRIVER = new ChromeDriver();
-		Constant.WEBDRIVER.manage().window().maximize();
+//		Constant.WEBDRIVER = new ChromeDriver();
+//		Constant.WEBDRIVER.manage().window().maximize();
 	}
 	
 	@AfterMethod
