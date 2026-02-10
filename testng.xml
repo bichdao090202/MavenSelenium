@@ -1,0 +1,34 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+
+<suite name="Suite" verbose="1">
+    <test name="LoginTest">
+        <classes>
+            <class name="Railway.LoginTest" />
+        </classes>
+    </test>
+    <test name="LogoutTest">
+        <classes>
+            <class name="Railway.LogoutTest" />
+        </classes>
+    </test>
+    <test name="RegisterTest">
+        <classes>
+            <class name="Railway.CreateAccountTest" />
+        </classes>
+    </test>
+    <test name="ResetPasswordTest">
+        <classes>
+            <class name="Railway.ResetPasswordTest" />
+        </classes>
+    </test>
+    <test name="ResetPasswordTest">
+        <classes>
+            <class name="Railway.ResetPasswordTest" />
+        </classes>
+    </test>
+    <test name="BookTicketTest">
+        <classes>
+            <class name="Railway.BookTicketTest" />
+        </classes>
+    </test>
+</suite>
