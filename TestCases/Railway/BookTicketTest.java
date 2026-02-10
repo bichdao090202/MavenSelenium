@@ -156,17 +156,13 @@ public class BookTicketTest extends TestBase {
 		Log.info("Step4 - Click on book ticket of route " + depart.getValue() + " to "+ arrive.getValue());
 		bookTicketPage = timeTablePage.bookTicketByStation(depart, arrive);
 		
-		Log.info("Book ticket form is shown with the corrected \"depart from\" and \"Arrive at\"");
+		Log.info("Verify that Book ticket form is shown with the corrected \"depart from\" and \"Arrive at\"");
 		Assert.assertTrue(bookTicketPage.checkTicketStation(depart, arrive), "The form is not displayed as expected");
 		
 		Log.info("Step5 - Select Depart date = tomorrow");
-		bookTicketPage.selectDepartDate(ticket.getDepartDate());
-		
 		Log.info("Step6 - Select Ticket amount = 5");
-		bookTicketPage.setTicketAmount(ticket.getTicketAmount());
-		
 		Log.info("Step7 - Click on \"Book ticket\" button");
-		bookTicketPage.clickSubmitBookTicket();
+		bookTicketPage.setTicket(ticket);
 		
 		Log.info("Verify that Message " + expectedMsg + " displays.");
 		actualMsg = bookingResultPage.getTitlePage();
@@ -175,6 +171,5 @@ public class BookTicketTest extends TestBase {
 		Log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
 		bookingResultPage.checkTicket(ticket);
 	}
-	
 
 }

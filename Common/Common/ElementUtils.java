@@ -75,6 +75,18 @@ public class ElementUtils {
 	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
 	    select.selectByIndex(index);
 	}
+	
+	public static String getSelectedValue(By locator) {
+	    WaitUtils.waitForVisible(locator);
+	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
+	    return select.getFirstSelectedOption().getAttribute("value");
+	}
+	
+	public static String getSelectedText(By locator) {
+	    WaitUtils.waitForVisible(locator);
+	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
+	    return select.getFirstSelectedOption().getText().trim();
+	}
 
 	public static Map<String, Integer> getHeaderIndexMap(WebElement table) {
 		List<WebElement> headers = table.findElements(By.tagName("th"));
@@ -97,6 +109,7 @@ public class ElementUtils {
         return cells.get(index).getText().trim();
     }
 
+    
 	
 
 	
