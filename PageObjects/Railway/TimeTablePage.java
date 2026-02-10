@@ -14,5 +14,15 @@ public class TimeTablePage extends GeneralPage {
 		ElementUtils.clickElement(btnCheckPrice);
 		return new TicketPricePage();
 	}
+	
+	public BookTicketPage bookTicketByStation(RailwayStation departStaion, RailwayStation arriveStation) {
+		By btnCheckPrice = By.xpath(
+		        "//tr[td[2]='" + departStaion.getValue() + "' and td[3]='" + arriveStation.getValue() + "']//a[text()='book ticket']"
+			    );
+		ElementUtils.scrollToElement(btnCheckPrice);
+		ElementUtils.clickElement(btnCheckPrice);
+		return new BookTicketPage();
+	}
+	
 
 }

@@ -67,6 +67,10 @@ public class BookTicketPage extends GeneralPage {
     	ElementUtils.selectByVisibleText(ddlTicketAmount, amount+"");
     }
     
+    public void clickSubmitBookTicket() {
+    	ElementUtils.clickElement(btnSubmitBookTicket);
+    }
+    
     public BookingResultPage setTicket(Ticket ticket) {
     	ElementUtils.scrollToElement(btnSubmitBookTicket);
     	selectDepartDate(ticket.getDepartDate());
@@ -75,8 +79,19 @@ public class BookTicketPage extends GeneralPage {
     	setArriveStation(ticket.getArrivalStation());
     	setSeatType(ticket.getSeatType());
     	setTicketAmount(ticket.getTicketAmount());
-    	ElementUtils.clickElement(btnSubmitBookTicket);
+    	clickSubmitBookTicket();
     	return new BookingResultPage();
+    }
+    
+    public boolean checkTicketStation(RailwayStation departStaion, RailwayStation arriveStation) {
+    	String actualDepartStaion = ElementUtils.getElementText(ddlDepartStation);
+    	String actualArriveStationStaion = ElementUtils.getElementText(ddlArriveStation);
+    	if (!actualDepartStaion.equals(departStaion.getValue()))
+    		return false;
+    	if (!actualArriveStationStaion.equals(arriveStation.getValue()))
+    		return false;
+    	return true;
+//    	return result;
     }
     
 
