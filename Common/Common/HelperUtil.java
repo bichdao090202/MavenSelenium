@@ -5,8 +5,13 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.util.Random;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 public class HelperUtil {
+	
+	private static final Pattern EMAIL_PATTERN = Pattern.compile(
+            "^@[A-Za-z0-9-]+(\\\\.[A-Za-z]{2,})+$");
+	private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 	
 	/**
 	 * @return random string with default length is 8 characters.
@@ -27,6 +32,9 @@ public class HelperUtil {
 		return randomString()+"@gmail.com";
 	}
 	
+	public static boolean isValidEmail(String email) {
+        return email != null && EMAIL_PATTERN.matcher(email).matches();
+    }
 	
 	/**
 	 * @param emailDomain domain for email.
