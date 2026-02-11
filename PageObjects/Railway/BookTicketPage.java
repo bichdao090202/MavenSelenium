@@ -67,7 +67,7 @@ public class BookTicketPage extends GeneralPage {
     	ElementUtils.clickElement(btnSubmitBookTicket);
     }
     
-    public BookingResultPage setTicket(Ticket ticket) {
+    public BookingResultPage bookTicket(Ticket ticket) {
     	ElementUtils.scrollToElement(btnSubmitBookTicket);
     	selectDepartDate(ticket.getDepartDate());
     	setDepartStation(ticket.getDepartStation());

@@ -2,6 +2,7 @@ package common;
 
 import java.time.Duration;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -36,8 +37,9 @@ public class WaitUtils {
 			WebDriverWait wait = new WebDriverWait(Constant.WEBDRIVER, Duration.ofSeconds(Constant.TIMEOUT));
 			wait.until(ExpectedConditions.stalenessOf(Constant.WEBDRIVER.findElement(locator)));
 		} catch (Exception e) {
-
+		    throw new RuntimeException("Element did not become stale", e);
 		}
+
 	}
 	
 	public static void waitForPresence(By locator) {
@@ -64,6 +66,16 @@ public class WaitUtils {
         }
     }
 	
-	   
+	public static Alert waitForAlert() {
+	    return waitForAlert(Constant.TIMEOUT);
+	}
+
+	public static Alert waitForAlert(int timeout) {
+	    WebDriverWait wait = new WebDriverWait(
+	            Constant.WEBDRIVER,
+	            Duration.ofSeconds(timeout)
+	    );
+	    return wait.until(ExpectedConditions.alertIsPresent());
+	}
 
 }

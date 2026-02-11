@@ -22,6 +22,7 @@ public abstract class TestBase {
 	TicketPriceDetailPage ticketPriceDetailPage = new TicketPriceDetailPage();
 	BookingResultPage bookingResultPage = new BookingResultPage();
 	TimeTablePage timeTablePage = new TimeTablePage();
+	MyTicketPage myTicketPage = new MyTicketPage();
 	GeneralPage generalPage = new GeneralPage() {
 	};
 	
@@ -33,7 +34,7 @@ public abstract class TestBase {
 	
 	@AfterMethod
 	public void afterMethod() {
-		Constant.WEBDRIVER.quit();
+//		Constant.WEBDRIVER.quit();
 	}
 
 }

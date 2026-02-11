@@ -43,6 +43,8 @@ public abstract class GeneralPage {
 			return (T) new HomePage();
 		case TIMETABLE:
 			return (T) new TimeTablePage();
+		case MY_TICKET:
+			return (T) new MyTicketPage();
 		default:
 			return (T) new HomePage() ;
 		}

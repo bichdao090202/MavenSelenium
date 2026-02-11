@@ -13,10 +13,7 @@ public class LoginTest extends TestBase {
 	@Test
 	public void TC01_LoginWithValidUsernameAndPassword() {
 		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);;
-		String actualMsg;
 		String expectedMsg  = String.format(Constant.MSG_WELCOME_USER, Constant.USERNAME);
-		GeneralPage generalPage;
-		boolean isHomePage;
 
 		log.info("TC01 - User can log into Railway with valid username and password");
 		log.info("Step1 - Navigate to QA Railway Website");
@@ -30,10 +27,10 @@ public class LoginTest extends TestBase {
 		generalPage = loginPage.login(account);
 
 		log.info("Verify that user is logged into Railway. Welcome user message is displayed.");
-		isHomePage = (generalPage instanceof HomePage);
+		boolean isHomePage = (generalPage instanceof HomePage);
 		Assert.assertTrue(isHomePage, "User log into Railway failed");
 		log.info("Home page displays success");
-		actualMsg = loginPage.login(account).getWelcomeMessage();
+		String actualMsg = loginPage.login(account).getWelcomeMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Welcome message is not displayed as expected");
 	}
 
@@ -43,7 +40,6 @@ public class LoginTest extends TestBase {
 	@Test
 	public void TC02_LoginWithBlankUsername() {
 		Account account = new Account("", Constant.PASSWORD);
-		String actualMsg;
 		String expectedMsg = Constant.MSG_PROBLEM_WITH_LOGIN;
 
 		log.info("TC02_User cannot login with blank \"Username\" textbox");
@@ -59,7 +55,7 @@ public class LoginTest extends TestBase {
 		loginPage.login(account);
 
 		log.info("Verify that user can't login and message " + expectedMsg + " appears.");
-		actualMsg = loginPage.getLoginErrorMessage();
+		String actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}
 
@@ -69,7 +65,6 @@ public class LoginTest extends TestBase {
 	@Test
 	public void TC03_LoginWithInvalidPassword() {
 		Account account = new Account(Constant.USERNAME, "gh");;
-		String actualMsg;
 		String expectedMsg = Constant.MSG_PROBLEM_WITH_LOGIN;;
 
 		log.info("TC03_User cannot log into Railway with invalid password ");
@@ -84,7 +79,7 @@ public class LoginTest extends TestBase {
 		loginPage.login(account);
 
 		log.info("Verify that error message " + expectedMsg + " is displayed.");
-		actualMsg = loginPage.getLoginErrorMessage();
+		String actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}
 
@@ -95,7 +90,6 @@ public class LoginTest extends TestBase {
 	public void TC04_LoginWithWrongPasswordManyTimes() {
 		Account account = new Account(Constant.USERNAME, "gh");
 		String expectedMsg = Constant.MSG_INVALID_USERNAME_PASSWORD;
-		String actualMsg;
 
 		log.info("TC04_System shows message when user enters wrong password many times");
 		log.info("Step1 - Navigate to QA Railway Website");
@@ -109,7 +103,7 @@ public class LoginTest extends TestBase {
 		loginPage.login(account);
 
 		log.info("Verify that " + expectedMsg + " is shown");
-		actualMsg = loginPage.getLoginErrorMessage();
+		String actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 
 		log.info("Step5 - Repeat step 3 and 4 three more times");
@@ -128,7 +122,6 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC05_LoginWithUnactiveAccount() {
-		String actualMsg;
 		String expectedMsg = Constant.MSG_INVALID_USERNAME_PASSWORD;
 		String unActiveEmail = "zskolgxt@sharklasers.com";
 		String unActivePassword = HelperUtil.randomString();
@@ -146,7 +139,7 @@ public class LoginTest extends TestBase {
 		loginPage.login(account);
 
 		log.info("Verify that user can't login and message " + expectedMsg + " appears.");
-		actualMsg = loginPage.getLoginErrorMessage();
+		String actualMsg = loginPage.getLoginErrorMessage();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}
 }

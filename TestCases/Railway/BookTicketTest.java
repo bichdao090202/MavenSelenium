@@ -37,7 +37,7 @@ public class BookTicketTest extends TestBase {
 		log.info("Step6 - Select \"Soft bed with air conditioner\" for \"Seat type\"");
 		log.info("Step7 - Select \"1\" for \"Ticket amount\"");
 		log.info("Step8 - Click on \"Book ticket\" button");
-		bookingResultPage = bookTicketPage.setTicket(ticket);
+		bookingResultPage = bookTicketPage.bookTicket(ticket);
 
 		log.info("Verify that Message " + expectedMsg + " displays.");
 		actualMsg = bookingResultPage.getTitlePage();
@@ -53,7 +53,6 @@ public class BookTicketTest extends TestBase {
 	@Test
 	public void TC13_BookManyTicket() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
-		String actualMsg;
 		String expectedMsg  = Constant.BOOK_TICKET_SUCCESS;
 		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(25),RailwayStation.NHA_TRANG, RailwayStation.SAI_GON, SeatType.SOFT_SEAT_AIR_CONDITIONER, 5);
 
@@ -76,10 +75,10 @@ public class BookTicketTest extends TestBase {
 		log.info("Step6 - Select \"Soft seat with air conditioner\" for \"Seat type\"");
 		log.info("Step7 - Select \"5\" for \"Ticket amount\"");
 		log.info("Step8 - Click on \"Book ticket\" button");
-		bookingResultPage = bookTicketPage.setTicket(ticket);
+		bookingResultPage = bookTicketPage.bookTicket(ticket);
 
 		log.info("Verify that Message " + expectedMsg + " displays.");
-		actualMsg = bookingResultPage.getTitlePage();
+		String actualMsg = bookingResultPage.getTitlePage();
 		Assert.assertEquals(actualMsg, expectedMsg, "Title is not displayed as expected");
 		
 		log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
@@ -130,7 +129,6 @@ public class BookTicketTest extends TestBase {
 	public void TC15_BookTicketFromTimeTable() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		String expectedMsg = Constant.BOOK_TICKET_SUCCESS;
-		String actualMsg;
 		RailwayStation depart = RailwayStation.QUANG_NGAI;
 		RailwayStation arrive = RailwayStation.HUE;
 		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(1),depart,arrive,SeatType.HARD_BED,5);
@@ -158,14 +156,50 @@ public class BookTicketTest extends TestBase {
 		log.info("Step5 - Select Depart date = tomorrow");
 		log.info("Step6 - Select Ticket amount = 5");
 		log.info("Step7 - Click on \"Book ticket\" button");
-		bookTicketPage.setTicket(ticket);
+		bookTicketPage.bookTicket(ticket);
 		
 		log.info("Verify that Message " + expectedMsg + " displays.");
-		actualMsg = bookingResultPage.getTitlePage();
+		String actualMsg = bookingResultPage.getTitlePage();
 		Assert.assertEquals(actualMsg, expectedMsg, "Title is not displayed as expected");
 		
 		log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
 		bookingResultPage.checkTicket(ticket);
+	}
+	
+	/**
+	 * User can cancel a ticket
+	 */
+	@Test
+	public void TC16_CancelTicket() {
+		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
+		RailwayStation depart = RailwayStation.QUANG_NGAI;
+		RailwayStation arrive = RailwayStation.HUE;
+		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(4),depart,arrive,SeatType.HARD_BED,1);
+		
+		log.info("Pre-condition: an actived account is existing");
+		CreateAndActiveAccountFlow.createAndActivateAccount(account);
+		
+		log.info("TC16 - User can book ticket from Timetable");
+		log.info("Step1 - Navigate to QA Railway Website");
+		homePage.open();
+		
+		log.info("Step2 - Login with a valid account");
+		homePage.gotoPage(MenuItem.LOGIN);
+		generalPage = loginPage.login(account);
+		
+		log.info("Step3 - Book a ticket");
+		bookTicketPage = homePage.gotoPage(MenuItem.BOOK_TICKET);
+		bookingResultPage = bookTicketPage.bookTicket(ticket);
+		
+		log.info("Step4 - Click on \"My ticket\" tab");
+		myTicketPage = homePage.gotoPage(MenuItem.MY_TICKET);
+		
+		log.info("Step5 - Click on \"Cancel\" button of ticket which user want to cancel.");
+		log.info("Step6 - Click on \"OK\" button on Confirmation message \"Are you sure?\"");
+		myTicketPage.cancelTicket(ticket);
+		
+		log.info("Verify The canceled ticket is disappeared.");
+		Assert.assertFalse(myTicketPage.isTicketDisplayed(ticket), "Ticket is still displayed");
 	}
 	
 }

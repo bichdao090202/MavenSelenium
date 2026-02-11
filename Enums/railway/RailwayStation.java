@@ -2,7 +2,6 @@ package railway;
 
 public enum RailwayStation {
 
-    
     PHAN_THIET("Phan Thiết"),
     NHA_TRANG("Nha Trang"),
     DA_NANG("Đà Nẵng"),

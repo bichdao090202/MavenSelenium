@@ -1,6 +1,7 @@
 package common;
 
 import java.util.Set;
+import java.util.concurrent.StructuredTaskScope.TimeoutException;
 
 import railway.Constant;
 
@@ -55,6 +56,29 @@ public class BrowserUtils {
      */
     public static void closeCurrentWindow() {
         Constant.WEBDRIVER.close();
+    }
+    
+ // ================= ALERT =================
+
+    public static void acceptAlert() {
+        WaitUtils.waitForAlert().accept();
+    }
+
+    public static void dismissAlert() {
+        WaitUtils.waitForAlert().dismiss();
+    }
+
+    public static String getAlertText() {
+        return WaitUtils.waitForAlert().getText();
+    }
+
+    public static boolean isAlertPresent() {
+        try {
+            WaitUtils.waitForAlert(2);
+            return true;
+        } catch (@SuppressWarnings("preview") TimeoutException e) {
+            return false;
+        }
     }
 
 }

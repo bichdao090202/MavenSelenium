@@ -1,5 +1,7 @@
 package railway;
 
+import java.time.format.DateTimeFormatter;
+
 import org.openqa.selenium.WebDriver;
 
 public class Constant {
@@ -11,8 +13,7 @@ public class Constant {
 	public static final String FAKE_EMAIL_WEB_URL = "https://www.guerrillamail.com/";
 	public static final int TIMEOUT = 25;
 	public static final String DATE_FORMAT = "M/d/yyyy";
-	
-	
+	public static final DateTimeFormatter DEFAULT_DATE_FORMATER = DateTimeFormatter.ofPattern(DATE_FORMAT);
 	
 	//System message
 	public static final String MSG_WELCOME_USER = "Welcome %s";

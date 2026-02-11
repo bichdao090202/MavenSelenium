@@ -14,11 +14,7 @@ public class ResetPasswordTest extends TestBase {
 	@Test
 	public void TC10_RessetPasswordWithCurrentPassword() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
-		System.out.println(account);
-		String actualMsg;
 		String expectedMsg = Constant.MSG_RESET_PASSWORD_SAME_PASSWORD_ERROR;
-		String expectedResetPasswordToken;
-		String actualResetPasswordToken;
 		
 		log.info("Prepare for pre-condition: an actived account is existing");
 		CreateAndActiveAccountFlow.createAndActivateAccount(account);
@@ -40,11 +36,11 @@ public class ResetPasswordTest extends TestBase {
 
 		log.info("Step6 - Open email with subject contaning \"Please reset your password\" and the email of the account at step 3");
 		log.info("Step7 - Click on reset link");
-		expectedResetPasswordToken = fakeEmailPage.clickResetPasswordEmailAndReturnToken(account.getEmail());
+		String expectedResetPasswordToken = fakeEmailPage.clickResetPasswordEmailAndReturnToken(account.getEmail());
 		
 		log.info("Vefiry redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token");
 		BrowserUtils.switchToWindowByTitle("Safe Railway - Password Reset");
-		actualResetPasswordToken = setPasswordPage.getResetToken();
+		String actualResetPasswordToken = setPasswordPage.getResetToken();
 		Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token is not displayed as expected");
 		
 		log.info("Step8 - Input same password into 2 fields  \"new password\" and \"confirm password\"");
@@ -52,7 +48,7 @@ public class ResetPasswordTest extends TestBase {
 		setPasswordPage.setNewPassword(account.getPassword(), account.getPassword());
 		
 		log.info("Verify that message " + expectedMsg + " is shown.");
-		actualMsg = setPasswordPage.getMessageError();
+		String actualMsg = setPasswordPage.getMessageError();
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
 	}
 	
@@ -62,7 +58,6 @@ public class ResetPasswordTest extends TestBase {
 	@Test
 	public void TC11_ResetPasswordWithConfirmNotMatch() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
-		System.out.println(account);
 		String newPassword = HelperUtil.randomNumber(8);
 		String confirmNewPassword = HelperUtil.randomNumber(8);
 		String expectedMsgForm = Constant.MSG_RESET_PASSWORD_FAILED_MESSAGE;
