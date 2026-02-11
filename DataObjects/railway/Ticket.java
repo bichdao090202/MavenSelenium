@@ -1,10 +1,10 @@
-package entity;
+package railway;
 
 import java.time.LocalDate;
 import java.util.Objects;
 
-import Enums.RailwayStation;
-import Enums.SeatType;
+import railway.RailwayStation;
+import railway.SeatType;
 
 public class Ticket {
 	private LocalDate departDate;

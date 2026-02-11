@@ -1,4 +1,4 @@
-package Railway;
+package railway;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -6,12 +6,12 @@ import java.time.format.DateTimeFormatter;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
-import Common.ElementUtils;
-import Common.WaitUtils;
-import Constant.Constant;
-import Enums.RailwayStation;
-import Enums.SeatType;
-import entity.Ticket;
+import common.ElementUtils;
+import common.WaitUtils;
+import railway.Constant;
+import railway.RailwayStation;
+import railway.SeatType;
+import railway.Ticket;
 
 public class BookTicketPage extends GeneralPage {
 
@@ -86,7 +86,6 @@ public class BookTicketPage extends GeneralPage {
     public boolean checkTicketStation(RailwayStation departStaion, RailwayStation arriveStation) {
     	ElementUtils.scrollToElement(ddlArriveStation);
     	String actualDepartStaion = ElementUtils.getSelectedText(ddlDepartStation);
-//    	System.out.println(actualDepartStaion);
     	String actualArriveStationStaion = ElementUtils.getSelectedText(ddlArriveStation);
     	if (!actualDepartStaion.equals(departStaion.getValue()))
     		return false;
@@ -94,6 +93,5 @@ public class BookTicketPage extends GeneralPage {
     		return false;
     	return true;
     }
-    
 
 }

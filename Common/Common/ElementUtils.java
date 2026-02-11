@@ -1,4 +1,4 @@
-package Common;
+package common;
 
 import java.util.HashMap;
 import java.util.List;
@@ -9,7 +9,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
-import Constant.Constant;
+import railway.Constant;
 
 public class ElementUtils {
 

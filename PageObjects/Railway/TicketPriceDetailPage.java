@@ -1,20 +1,21 @@
-package Railway;
+package railway;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import Constant.Constant;
+import railway.Constant;
 
 public class TicketPriceDetailPage extends GeneralPage {
 
-    private By pageHeader = By.xpath("//h1[text()='Ticket Price']");
-
+    private By lblHeader = By.xpath("//h1[text()='Ticket Price']");
+    private String sBookTicket = "//td[text()='%s']/following-sibling::td/a[text()='Book ticket']";
+    
     private By bookTicketLinkBySeat(String seatType) {
-        return By.xpath("//td[text()='" + seatType + "']/following-sibling::td/a[text()='Book ticket']");
+        return By.xpath(String.format(sBookTicket, seatType));
     }
 
     public boolean isTicketPricePageDisplayed() {
-        return Constant.WEBDRIVER.findElement(pageHeader).isDisplayed();
+        return Constant.WEBDRIVER.findElement(lblHeader).isDisplayed();
     }
 
     public BookTicketPage clickBookTicket(String seatType) {

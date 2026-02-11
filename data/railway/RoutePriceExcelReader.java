@@ -1,4 +1,4 @@
-package data;
+package railway;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -10,12 +10,12 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
-import Common.EnumUtils;
-import Common.ExcelUtils;
-import Enums.RailwayStation;
-import Enums.SeatCode;
-import entity.RoutePrice;
-import entity.TicketPrice;
+import common.EnumUtils;
+import common.ExcelUtils;
+import railway.RailwayStation;
+import railway.RoutePrice;
+import railway.SeatType;
+import railway.TicketPrice;
 
 public class RoutePriceExcelReader {
 
@@ -55,8 +55,7 @@ public class RoutePriceExcelReader {
 					String seatCodeStr = ExcelUtils.getCellString(headerRow.getCell(col));
 					int price = ExcelUtils.getCellInt(row.getCell(col));
 
-					SeatCode seatCode = SeatCode.valueOf(seatCodeStr);
-					prices.add(new TicketPrice(seatCode, price));
+					prices.add(new TicketPrice(SeatType.HARD_SEAT, price));
 				}
 
 				routePrices.add(new RoutePrice(depart, arrival, prices));

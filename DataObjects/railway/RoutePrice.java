@@ -1,8 +1,8 @@
-package entity;
+package railway;
 
 import java.util.List;
 
-import Enums.RailwayStation;
+import railway.RailwayStation;
 
 public class RoutePrice {
 

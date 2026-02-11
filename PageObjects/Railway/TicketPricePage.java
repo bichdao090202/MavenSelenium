@@ -1,19 +1,19 @@
-package Railway;
+package railway;
 
 import org.openqa.selenium.By;
 
-import Common.ElementUtils;
+import common.ElementUtils;
 
 public class TicketPricePage extends GeneralPage {
-	private final By title = By.xpath("//h1");
-	private final By lblTitleTable = By.xpath("//tr[@class='TableSmallHeader']");
+	private final By lblPageTitle = By.xpath("//h1");
+	private final By lblTableTitle = By.xpath("//tr[@class='TableSmallHeader']");
 	
 	public String getPageTitle() {
-		return ElementUtils.getElementText(title);
+		return ElementUtils.getElementText(lblPageTitle);
 	}
 	
 	public String getTableTitle() {
-		return ElementUtils.getElementText(lblTitleTable);
+		return ElementUtils.getElementText(lblTableTitle);
 	}
 
 	

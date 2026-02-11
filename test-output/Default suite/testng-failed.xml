@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Railway.BookTicketTest">
+      <class name="railwaytestcases.BookTicketTest">
         <methods>
           <include name="beforeMethod"/>
-          <include name="TC_Read_Route_Price"/>
+          <include name="TC14_CheckTicketPrice"/>
           <include name="afterMethod"/>
         </methods>
-      </class> <!-- Railway.BookTicketTest -->
+      </class> <!-- railwaytestcases.BookTicketTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

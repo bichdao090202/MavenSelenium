@@ -1,6 +1,6 @@
-package Common;
+package common;
 
-import Enums.RailwayStation;
+import railway.RailwayStation;
 
 public class EnumUtils {
 

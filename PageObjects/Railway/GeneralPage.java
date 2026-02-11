@@ -1,25 +1,25 @@
-package Railway;
+package railway;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import Common.ElementUtils;
-import Constant.Constant;
-import Enums.MenuItem;
-import FakeEmail.FakeEmailPage;
+import common.ElementUtils;
+import guerrillaemail.GuerrillaEmailPage;
+import railway.Constant;
+import railway.MenuItem;
 
 public abstract class GeneralPage {
 	private String menuTab = "//div[@id='menu']//li/a[span[text()='%s']]";
 
 	private final By tabLogout = By.xpath("//div[@id='menu']//a[@href='/Account/Logout']");
-	private final By lbWelcomeMessage = By.xpath("//div[@class='account']/strong");
+	private final By lblWelcomeMessage = By.xpath("//div[@class='account']/strong");
 
 	protected WebElement getLbWelcomeMessage() {
-		return Constant.WEBDRIVER.findElement(lbWelcomeMessage);
+		return Constant.WEBDRIVER.findElement(lblWelcomeMessage);
 	}
 
 	public String getWelcomeMessage() {
-		return ElementUtils.getElementText(lbWelcomeMessage);
+		return ElementUtils.getElementText(lblWelcomeMessage);
 	}
 
 	protected WebElement getMenuItem(MenuItem item) {
@@ -50,9 +50,9 @@ public abstract class GeneralPage {
 		}
 	}
 
-	public FakeEmailPage gotoFakeEmailPage(String fakeEmailPageLink) {
+	public GuerrillaEmailPage gotoFakeEmailPage(String fakeEmailPageLink) {
 		Constant.WEBDRIVER.navigate().to(fakeEmailPageLink);
-		return new FakeEmailPage();
+		return new GuerrillaEmailPage();
 	}
 
 	public boolean isLogoutDisplayed() {

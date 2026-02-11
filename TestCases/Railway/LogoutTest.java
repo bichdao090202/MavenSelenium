@@ -1,40 +1,43 @@
-package Railway;
+package railway;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Constant.Constant;
-import Enums.MenuItem;
-import entity.Account;
+import railway.Account;
+import railway.Constant;
+import railway.MenuItem;
 
 public class LogoutTest extends TestBase {
-	private static final Logger Log = LogManager.getLogger(LoginPage.class);
+	
+	@DataProvider()
+	public Object[][] dpMethod() {
+        return new Object[][]{{"Value1", "Value2", "Value3"}, {"Value4", "Value5", "Value6"}};
+    }
 	
 	/**
 	 * User is redirected to Home page after logging out
 	 */
-	@Test
+	@Test()
 	public void TC06_Logout() {
 		Account account = new Account(Constant.USERNAME,Constant.PASSWORD);
 		
-		Log.info("TC06_User is redirected to Home page after logging out");
-		Log.info("Step1 - Navigate to QA Railway Website");
+		log.info("TC06_User is redirected to Home page after logging out");
+		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
-		Log.info("Step2 - Login with valid Email and Password");
+		log.info("Step2 - Login with valid Email and Password");
 		homePage.gotoPage(MenuItem.LOGIN);
 		homePage = loginPage.login(account);
 		
-		Log.info("Step3 - Click on \"FAQ\" tab");
+		log.info("Step3 - Click on \"FAQ\" tab");
 		faqPage = homePage.gotoPage(MenuItem.FAQ);
 		
-		Log.info("Step4 - Click on \"Log out\" tab");
+		log.info("Step4 - Click on \"Log out\" tab");
 		homePage.gotoPage(MenuItem.LOGOUT);
 		
 //		?
-		Log.info("Verify that Home page displays. Log out\" tab is disappeared.");
+		log.info("Verify that Home page displays. Log out\" tab is disappeared.");
 		Assert.assertFalse(homePage.isLogoutDisplayed());
 	}
 

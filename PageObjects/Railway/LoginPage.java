@@ -1,34 +1,34 @@
-package Railway;
+package railway;
 
 import org.openqa.selenium.By;
 
-import Common.ElementUtils;
-import entity.Account;
+import common.ElementUtils;
+import railway.Account;
 
 public class LoginPage extends GeneralPage {
-	private final By _txtUsername = By.xpath("//input[@id='username']");
-	private final By _txtPassword = By.xpath("//input[@id='password']");
-	private final By _btnLogin = By.xpath("//input[@value='login']");
-	private final By _lblLoginErrorMsg = By.xpath("//p[@class='message error LoginForm']");
-	private final By _linkResetPassword = By.xpath("//a[@href='/Account/ForgotPassword.cshtml']");
+	private final By txtUsername = By.xpath("//input[@id='username']");
+	private final By txtPassword = By.xpath("//input[@id='password']");
+	private final By btnLogin = By.xpath("//input[@value='login']");
+	private final By lblLoginErrorMsg = By.xpath("//p[@class='message error LoginForm']");
+	private final By linkResetPassword = By.xpath("//a[@href='/Account/ForgotPassword.cshtml']");
 	
 	public String getLoginErrorMessage() {
-		return ElementUtils.getElementText(_lblLoginErrorMsg);
+		return ElementUtils.getElementText(lblLoginErrorMsg);
 	}
 	
 	@SuppressWarnings("unchecked")
 	public <T extends GeneralPage> T login(Account account) {
-		ElementUtils.clearAndEnter(_txtUsername, account.getEmail());
-		ElementUtils.enter(_txtPassword, account.getPassword());
-		ElementUtils.scrollToElement(_btnLogin);
-		ElementUtils.clickElement(_btnLogin);
+		ElementUtils.clearAndEnter(txtUsername, account.getEmail());
+		ElementUtils.enter(txtPassword, account.getPassword());
+		ElementUtils.scrollToElement(btnLogin);
+		ElementUtils.clickElement(btnLogin);
 		if (isLogoutDisplayed())
 			return (T) new HomePage();
 		return (T) new LoginPage();
 	}
 	
 	public ResetPasswordPage clickResetPassword() {
-		ElementUtils.clickElement(_linkResetPassword);
+		ElementUtils.clickElement(linkResetPassword);
 		return new ResetPasswordPage();
 	}
 

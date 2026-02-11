@@ -1,9 +1,8 @@
-package Common;
+package common;
 
 import java.util.Set;
 
-
-import Constant.Constant;
+import railway.Constant;
 
 public class BrowserUtils {
 	

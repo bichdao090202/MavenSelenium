@@ -1,16 +1,16 @@
-package Railway;
+package railway;
 
 import org.openqa.selenium.By;
 
-import Common.ElementUtils;
+import common.ElementUtils;
 
 public class ResetPasswordPage extends GeneralPage {
-	private final By _txtEmail = By.id("email");
-	private final By _btnSubmit = By.xpath("//input[@type='submit']");
+	private final By txtEmail = By.id("email");
+	private final By btnSubmit = By.xpath("//input[@type='submit']");
 	
 	public void requestResetPassword(String email) {
-		ElementUtils.enter(_txtEmail, email);
-		ElementUtils.clickElement(_btnSubmit);
+		ElementUtils.enter(txtEmail, email);
+		ElementUtils.clickElement(btnSubmit);
 	}
 
 }

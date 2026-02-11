@@ -1,4 +1,4 @@
-package Railway;
+package railway;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -8,23 +8,23 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 
-import Common.ElementUtils;
-import Common.WaitUtils;
-import Constant.Constant;
-import entity.Ticket;
+import common.ElementUtils;
+import common.WaitUtils;
+import railway.Constant;
+import railway.Ticket;
 
 public class BookingResultPage extends GeneralPage {
 
-	private final By _tblResult = By.xpath("//table[contains(@class,'WideTable')]");
-	private final By _lblTitle = By.xpath("//h1");
+	private final By tblResult = By.xpath("//table[contains(@class,'WideTable')]");
+	private final By lblTitle = By.xpath("//h1");
 
 	public String getTitlePage() {
-		return ElementUtils.getElementText(_lblTitle);
+		return ElementUtils.getElementText(lblTitle);
 	}
 
 	public void checkTicket(Ticket ticket) {
-		WaitUtils.waitForVisible(_tblResult);
-		WebElement table = Constant.WEBDRIVER.findElement(_tblResult);
+		WaitUtils.waitForVisible(tblResult);
+		WebElement table = Constant.WEBDRIVER.findElement(tblResult);
 		Map<String, Integer> headerMap = ElementUtils.getHeaderIndexMap(table);
 
 		List<WebElement> rows = table.findElements(By.cssSelector("tbody tr"));

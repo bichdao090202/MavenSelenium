@@ -1,29 +1,25 @@
-package Railway;
+package railway;
 
 import org.openqa.selenium.By;
 
-import Common.ElementUtils;
-import Enums.RailwayStation;
+import common.ElementUtils;
+import railway.RailwayStation;
 
 public class TimeTablePage extends GeneralPage {
-	private By btnCheckPrice = By.xpath(
-			"//td[text()='%s']//following-sibling::td[text()='%s']//following-sibling::td//a[text()='check price']");
-	private By btnBookTicket = By.xpath(
-			"//td[text()='%s']//following-sibling::td[text()='%s']//following-sibling::td//a[text()='book ticket']");
+	private String sCheckPriceXpath = "//td[text()='%s']/following-sibling::td[text()='%s']/following-sibling::td/a[normalize-space()='check price']";
+	private String sBookTicketXpath = "//td[text()='%s']/following-sibling::td[text()='%s']/following-sibling::td/a[normalize-space()='book ticket']";
 
 	public TicketPricePage checkPriceByStation(RailwayStation departStaion, RailwayStation arriveStation) {
-		By btnCheckPrice = By.xpath("//tr[td[2]='" + departStaion.getValue() + "' and td[3]='"
-				+ arriveStation.getValue() + "']//a[text()='check price']");
+		By btnCheckPrice = By.xpath(String.format(sCheckPriceXpath, departStaion.getValue(), arriveStation.getValue()));
 		ElementUtils.scrollToElement(btnCheckPrice);
 		ElementUtils.clickElement(btnCheckPrice);
 		return new TicketPricePage();
 	}
 
 	public BookTicketPage bookTicketByStation(RailwayStation departStaion, RailwayStation arriveStation) {
-		By btnCheckPrice = By.xpath("//tr[td[2]='" + departStaion.getValue() + "' and td[3]='"
-				+ arriveStation.getValue() + "']//a[text()='book ticket']");
-		ElementUtils.scrollToElement(btnCheckPrice);
-		ElementUtils.clickElement(btnCheckPrice);
+		By btnBookTicket = By.xpath(String.format(sBookTicketXpath, departStaion.getValue(), arriveStation.getValue()));
+		ElementUtils.scrollToElement(btnBookTicket);
+		ElementUtils.clickElement(btnBookTicket);
 		return new BookTicketPage();
 	}
 

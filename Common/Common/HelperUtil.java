@@ -1,4 +1,4 @@
-package Common;
+package common;
 
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;

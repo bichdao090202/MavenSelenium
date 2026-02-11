@@ -1,49 +1,49 @@
-package Railway;
+package railway;
 
 import org.openqa.selenium.By;
 
-import Common.ElementUtils;
-import entity.Account;
+import common.ElementUtils;
+import railway.Account;
 
 public class RegisterPage extends GeneralPage {
-	private final By _txtEmail = By.id("email");
-	private final By _txtPassword = By.id("password");
-	private final By _txtConfirmPassword = By.id("confirmPassword");
-	private final By _txtPid = By.id("pid");
-	private final By _btnRegister = By.xpath("//input[@value='Register']");
-	private final By _lblRegisterErrorMsg = By.xpath("//p[@class='message error']");
-	private final By _lblPasswordRegisterErrorMsg = By.xpath("//label[@for='password'and@class='validation-error']");
-	private final By _lblPidRegisterErrorMsg = By.xpath("//label[@for='pid'and@class='validation-error']");
-	private final By _lblSuccessMsg = By.xpath("//div[@id='content']");
-	private final By _lblThankYouMsg = By.xpath("//h1");
+	private final By txtEmail = By.id("email");
+	private final By txtPassword = By.id("password");
+	private final By txtConfirmPassword = By.id("confirmPassword");
+	private final By txtPid = By.id("pid");
+	private final By btnRegister = By.xpath("//input[@value='Register']");
+	private final By lblRegisterErrorMsg = By.xpath("//p[@class='message error']");
+	private final By lblPasswordRegisterErrorMsg = By.xpath("//label[@for='password'and@class='validation-error']");
+	private final By lblPidRegisterErrorMsg = By.xpath("//label[@for='pid'and@class='validation-error']");
+	private final By lblSuccessMsg = By.xpath("//div[@id='content']");
+	private final By lblThankYouMsg = By.xpath("//h1");
 	
 	public String getFormRegisterErrorMessage() {
-		return ElementUtils.getElementText(_lblRegisterErrorMsg);
+		return ElementUtils.getElementText(lblRegisterErrorMsg);
 	}
 	
 	public String getPasswordRegisterErrorMessage() {
-		return ElementUtils.getElementText(_lblPasswordRegisterErrorMsg);
+		return ElementUtils.getElementText(lblPasswordRegisterErrorMsg);
 	}
 	
 	public String getPidRegisterErrorMessage() {
-		return ElementUtils.getElementText(_lblPidRegisterErrorMsg);
+		return ElementUtils.getElementText(lblPidRegisterErrorMsg);
 	}
 	
 	public String getSuccessMessage() {
-		return ElementUtils.getElementText(_lblSuccessMsg);
+		return ElementUtils.getElementText(lblSuccessMsg);
 	}
 	
 	public String getThankYouMessage() {
-		return ElementUtils.getElementText(_lblThankYouMsg);
+		return ElementUtils.getElementText(lblThankYouMsg);
 	}
 	
 	public HomePage createAccount(Account account) {
-		ElementUtils.scrollToElement(_btnRegister);
-		ElementUtils.enter(_txtEmail, account.getEmail());
-		ElementUtils.enter(_txtPassword, account.getPassword());
-		ElementUtils.enter(_txtConfirmPassword, account.getPassword());
-		ElementUtils.enter(_txtPid, account.getPid());
-		ElementUtils.clickElement(_btnRegister);
+		ElementUtils.scrollToElement(btnRegister);
+		ElementUtils.enter(txtEmail, account.getEmail());
+		ElementUtils.enter(txtPassword, account.getPassword());
+		ElementUtils.enter(txtConfirmPassword, account.getPassword());
+		ElementUtils.enter(txtPid, account.getPid());
+		ElementUtils.clickElement(btnRegister);
 		return new HomePage();
 	}
 

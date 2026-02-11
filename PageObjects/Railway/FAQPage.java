@@ -1,4 +1,4 @@
-package Railway;
+package railway;
 
 public class FAQPage extends GeneralPage {
 

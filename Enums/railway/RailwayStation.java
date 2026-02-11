@@ -1,4 +1,4 @@
-package Enums;
+package railway;
 
 public enum RailwayStation {
 
