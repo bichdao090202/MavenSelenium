@@ -1,10 +1,15 @@
 package railway;
 
+import java.util.List;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import common.DateTimeUtils;
 import common.HelperUtil;
+import loader.RoutePriceLoader;
+import reader.DataReader;
+import reader.ExcelDataReader;
 
 public class BookTicketTest extends TestBase {
 
@@ -14,7 +19,6 @@ public class BookTicketTest extends TestBase {
 	@Test
 	public void TC12_BookTicket() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
-		String actualMsg;
 		String expectedMsg  = Constant.BOOK_TICKET_SUCCESS;
 		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(2),RailwayStation.NHA_TRANG, RailwayStation.HUE, SeatType.SOFT_BED_AIR_CONDITIONER, 1);
 
@@ -40,7 +44,7 @@ public class BookTicketTest extends TestBase {
 		bookingResultPage = bookTicketPage.bookTicket(ticket);
 
 		log.info("Verify that Message " + expectedMsg + " displays.");
-		actualMsg = bookingResultPage.getTitlePage();
+		String actualMsg = bookingResultPage.getTitlePage();
 		Assert.assertEquals(actualMsg, expectedMsg, "Title is not displayed as expected");
 		
 		log.info("Verify that Ticket information display correctly (Depart Date,  Depart Station,  Arrive Station,  Seat Type,  Amount)");
@@ -95,9 +99,13 @@ public class BookTicketTest extends TestBase {
 		RailwayStation depart = RailwayStation.DA_NANG;
 		RailwayStation arrive = RailwayStation.SAI_GON;
 		String expectedTicketTableTitle = String.format(Constant.TICKET_TITLE_TABLE_FORMAT, depart.getValue(), arrive.getValue());
+		DataReader reader = new ExcelDataReader();
+		List<RoutePrice> routePrices = RoutePriceLoader.load(reader, "TestData.xlsx", "Testcase14");
+		RoutePrice routePrice = routePrices.get(0);
 		
 		log.info("Pre-condition: an actived account is existing");
-		CreateAndActiveAccountFlow.createAndActivateAccount(account);
+//		CreateAndActiveAccountFlow.createAndActivateAccount(account);
+		account = new Account(Constant.USERNAME, Constant.PASSWORD, "");
 		
 		log.info("TC14 - User can check price of ticket from Timetable");
 		log.info("Step1 - Navigate to QA Railway Website");
@@ -119,7 +127,10 @@ public class BookTicketTest extends TestBase {
 		log.info("Verify that Ticket table shows" + expectedTicketTableTitle);
 		Assert.assertEquals(ticketPricePage.getTableTitle(), expectedTicketTableTitle);
 		
-//		Log.info("Verify that Price for each seat displays correctly");
+		log.info("Verify that Price for each seat displays correctly");
+		log.info("Expected list price: " + routePrice.getPrices());
+		log.info("Actual list price: " + ticketPricePage.getSeatPrices());
+		Assert.assertEquals(routePrice.getPrices(), ticketPricePage.getSeatPrices());
 	}
 	
 	/**

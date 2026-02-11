@@ -19,4 +19,13 @@ public enum RailwayStation {
     public String getValue() {
         return value;
     }
+    
+    public static RailwayStation fromValue(String value) {
+    	for (RailwayStation type : RailwayStation.values()) {
+            if (type.value.equalsIgnoreCase(value)) {
+                return type;
+            }
+        }
+        throw new IllegalArgumentException("Invalid RailwayStation: " + value);
+    }
 }

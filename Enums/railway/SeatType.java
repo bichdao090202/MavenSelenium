@@ -1,7 +1,9 @@
 package railway;
 
+import java.util.Arrays;
+
 public enum SeatType {
-    HARD_SEAT("Hard seat", "HS"),
+	HARD_SEAT("Hard seat", "HS"),
     SOFT_SEAT("Soft seat", "SS"),
     SOFT_SEAT_AIR_CONDITIONER("Soft seat with air conditioner", "SSC"),
     HARD_BED("Hard bed", "HB"),
@@ -23,4 +25,22 @@ public enum SeatType {
     public String getCode() {
         return code;
     }
+    
+    public static SeatType fromValue(String value) {
+        return Arrays.stream(values())
+                .filter(type -> type.value.equalsIgnoreCase(value.trim()))
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Invalid SeatType value: " + value));
+    }
+    
+    public static SeatType fromCode(String code) {
+        return Arrays.stream(values())
+                .filter(type -> type.code.equalsIgnoreCase(code.trim()))
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Invalid SeatType code: " + code));
+    }
+    
+    
 }
