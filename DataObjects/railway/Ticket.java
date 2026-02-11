@@ -3,9 +3,6 @@ package railway;
 import java.time.LocalDate;
 import java.util.Objects;
 
-import railway.RailwayStation;
-import railway.SeatType;
-
 public class Ticket {
 	private LocalDate departDate;
 	private RailwayStation departStation;
@@ -91,14 +88,5 @@ public class Ticket {
 				&& departStation == other.departStation && seatType == other.seatType
 				&& ticketAmount == other.ticketAmount;
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	
 }

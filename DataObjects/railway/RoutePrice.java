@@ -2,8 +2,6 @@ package railway;
 
 import java.util.List;
 
-import railway.RailwayStation;
-
 public class RoutePrice {
 
 	private RailwayStation departStation;
@@ -50,7 +48,5 @@ public class RoutePrice {
 		return "RoutePrice [departStation=" + departStation.getValue() + ", arriveStation=" + arriveStation.getValue() + ", prices=" + prices
 				+ "]";
 	}
-	
-	
 	
 }

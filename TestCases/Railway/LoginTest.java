@@ -4,11 +4,6 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import common.HelperUtil;
-import railway.Account;
-import railway.Constant;
-import railway.GeneralPage;
-import railway.HomePage;
-import railway.MenuItem;
 
 public class LoginTest extends TestBase {
 

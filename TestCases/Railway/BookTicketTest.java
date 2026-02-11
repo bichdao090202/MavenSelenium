@@ -4,12 +4,6 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import common.DateTimeUtils;
-import railway.Account;
-import railway.Constant;
-import railway.MenuItem;
-import railway.RailwayStation;
-import railway.SeatType;
-import railway.Ticket;
 
 public class BookTicketTest extends TestBase {
 

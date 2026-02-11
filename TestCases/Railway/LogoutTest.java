@@ -1,19 +1,9 @@
 package railway;
 
 import org.testng.Assert;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import railway.Account;
-import railway.Constant;
-import railway.MenuItem;
-
 public class LogoutTest extends TestBase {
-	
-	@DataProvider()
-	public Object[][] dpMethod() {
-        return new Object[][]{{"Value1", "Value2", "Value3"}, {"Value4", "Value5", "Value6"}};
-    }
 	
 	/**
 	 * User is redirected to Home page after logging out
@@ -36,9 +26,11 @@ public class LogoutTest extends TestBase {
 		log.info("Step4 - Click on \"Log out\" tab");
 		homePage.gotoPage(MenuItem.LOGOUT);
 		
-//		?
-		log.info("Verify that Home page displays. Log out\" tab is disappeared.");
-		Assert.assertFalse(homePage.isLogoutDisplayed());
+		log.info("Verify Home page displays");
+		Assert.assertTrue(homePage.isHomePage(), "Home page does not display");
+		
+		log.info("Verify Home page displays. Log out\" tab is disappeared.");
+		Assert.assertFalse(homePage.isLogoutDisplayed(), "Log out tab is still disappeared.");
 	}
 
 }

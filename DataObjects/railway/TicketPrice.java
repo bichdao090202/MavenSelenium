@@ -1,7 +1,5 @@
 package railway;
 
-import railway.SeatType;
-
 public class TicketPrice {
     private SeatType seatType;
     private int price;
@@ -11,8 +9,6 @@ public class TicketPrice {
         this.price = price;
     }
     
-    
-
     public String getSeatType() {
         return seatType.getCode();
     }

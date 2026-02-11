@@ -7,19 +7,6 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import guerrillaemail.GuerrillaEmailPage;
-import railway.BookTicketPage;
-import railway.BookingResultPage;
-import railway.Constant;
-import railway.FAQPage;
-import railway.GeneralPage;
-import railway.HomePage;
-import railway.LoginPage;
-import railway.RegisterPage;
-import railway.ResetPasswordPage;
-import railway.SetPasswordPage;
-import railway.TicketPriceDetailPage;
-import railway.TicketPricePage;
-import railway.TimeTablePage;
 
 public abstract class TestBase {
 	protected static final Logger log = LogManager.getLogger(TestBase.class);

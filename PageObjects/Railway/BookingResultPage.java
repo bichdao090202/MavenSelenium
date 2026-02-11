@@ -10,8 +10,6 @@ import org.testng.Assert;
 
 import common.ElementUtils;
 import common.WaitUtils;
-import railway.Constant;
-import railway.Ticket;
 
 public class BookingResultPage extends GeneralPage {
 

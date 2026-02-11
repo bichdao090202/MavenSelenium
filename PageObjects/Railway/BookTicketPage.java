@@ -8,10 +8,6 @@ import org.openqa.selenium.support.ui.Select;
 
 import common.ElementUtils;
 import common.WaitUtils;
-import railway.Constant;
-import railway.RailwayStation;
-import railway.SeatType;
-import railway.Ticket;
 
 public class BookTicketPage extends GeneralPage {
 

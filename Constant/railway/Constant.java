@@ -35,5 +35,8 @@ public class Constant {
     public static final String BOOK_TICKET_SUCCESS = "Ticket booked successfully!";
     public static final String TICKET_TITLE_TABLE_FORMAT = "Ticket price from %s to %s";
     
+    //Page title
+    public static final String HOME_TITLE = "Welcome to Safe Railway";
+    
     
 }

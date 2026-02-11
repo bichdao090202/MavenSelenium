@@ -3,8 +3,6 @@ package railway;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import railway.Constant;
-
 public class TicketPriceDetailPage extends GeneralPage {
 
     private By lblHeader = By.xpath("//h1[text()='Ticket Price']");

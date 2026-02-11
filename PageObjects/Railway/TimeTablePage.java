@@ -3,7 +3,6 @@ package railway;
 import org.openqa.selenium.By;
 
 import common.ElementUtils;
-import railway.RailwayStation;
 
 public class TimeTablePage extends GeneralPage {
 	private String sCheckPriceXpath = "//td[text()='%s']/following-sibling::td[text()='%s']/following-sibling::td/a[normalize-space()='check price']";

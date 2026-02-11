@@ -5,9 +5,6 @@ import org.testng.annotations.Test;
 
 import common.BrowserUtils;
 import common.HelperUtil;
-import railway.Account;
-import railway.Constant;
-import railway.MenuItem;
 
 public class ResetPasswordTest extends TestBase {
 
