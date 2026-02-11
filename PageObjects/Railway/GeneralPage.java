@@ -48,7 +48,7 @@ public abstract class GeneralPage {
 		}
 	}
 
-	public GuerrillaEmailPage gotoFakeEmailPage(String fakeEmailPageLink) {
+	public GuerrillaEmailPage gotoGuerrillaEmailPage(String fakeEmailPageLink) {
 		Constant.WEBDRIVER.navigate().to(fakeEmailPageLink);
 		return new GuerrillaEmailPage();
 	}

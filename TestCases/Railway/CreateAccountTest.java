@@ -1,12 +1,11 @@
 package railway;
 
-import java.time.Duration;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import common.BrowserUtils;
 import common.HelperUtil;
+import common.WaitUtils;
 import guerrillaemail.GuerrillaEmailPage;
 
 public class CreateAccountTest extends TestBase {
@@ -87,20 +86,16 @@ public class CreateAccountTest extends TestBase {
 		String actualMsg;
 		String expectedMsg = Constant.MSG_REGISTER_THANK_YOU;
 		
-		GuerrillaEmailPage fakeEmailPage = homePage.gotoFakeEmailPage(Constant.FAKE_EMAIL_WEB_URL);
+		GuerrillaEmailPage fakeEmailPage = homePage.gotoGuerrillaEmailPage(Constant.FAKE_EMAIL_WEB_URL);
 		String fakeEmail = fakeEmailPage.getFakeEmail();
 		Account account = new Account(fakeEmail, password, pid);
 		System.out.println(account);
 
 		log.info("TC09 - User create and activate account");
 		log.info("Step1 - Navigate to QA Railway Website");
-		try {
-			Thread.sleep(Duration.ofSeconds(3));
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+		
 		homePage.open();
-//		WaitUtils.waitForPageLoad(10);
+		WaitUtils.waitForSeconds(3);
 
 		log.info("Step2 - Click on \"Register\"");
 		homePage.gotoPage(MenuItem.REGISTER);
@@ -114,7 +109,7 @@ public class CreateAccountTest extends TestBase {
 		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Thank you message is not displayed as expected");
 
 		log.info("Step5 - Get email information (webmail address, mailbox and password) and navigate to that webmail");
-		fakeEmailPage = homePage.gotoFakeEmailPage(Constant.FAKE_EMAIL_WEB_URL);
+		fakeEmailPage = homePage.gotoGuerrillaEmailPage(Constant.FAKE_EMAIL_WEB_URL);
 
 		log.info("Step6 - Login to the mailbox");
 		log.info("Step7 - Open email with subject containing \"Please confirm your account\"  and the email of the new account at step 3");

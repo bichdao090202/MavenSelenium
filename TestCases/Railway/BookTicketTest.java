@@ -4,6 +4,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import common.DateTimeUtils;
+import common.HelperUtil;
 
 public class BookTicketTest extends TestBase {
 
@@ -12,12 +13,13 @@ public class BookTicketTest extends TestBase {
 	 */
 	@Test
 	public void TC12_BookTicket() {
+		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		String actualMsg;
 		String expectedMsg  = Constant.BOOK_TICKET_SUCCESS;
 		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(2),RailwayStation.NHA_TRANG, RailwayStation.HUE, SeatType.SOFT_BED_AIR_CONDITIONER, 1);
 
 		log.info("Pre-condition: an actived account is existing");
-		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
+		CreateAndActiveAccountFlow.createAndActivateAccount(account);
 		
 		log.info("TC12 - User can book 1 ticket at a time");
 		log.info("Step1 - Navigate to QA Railway Website");
@@ -50,12 +52,13 @@ public class BookTicketTest extends TestBase {
 	 */
 	@Test
 	public void TC13_BookManyTicket() {
+		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		String actualMsg;
 		String expectedMsg  = Constant.BOOK_TICKET_SUCCESS;
 		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(25),RailwayStation.NHA_TRANG, RailwayStation.SAI_GON, SeatType.SOFT_SEAT_AIR_CONDITIONER, 5);
 
 		log.info("Pre-condition: an actived account is existing");
-		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
+		CreateAndActiveAccountFlow.createAndActivateAccount(account);
 		
 		log.info("TC13 - User can book many tickets at a time");
 		log.info("Step1 - Navigate to QA Railway Website");
@@ -88,13 +91,14 @@ public class BookTicketTest extends TestBase {
 	 */
 	@Test
 	public void TC14_CheckTicketPrice() {
+		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		String expectedTicketPageTitle = "Ticket Price";
 		RailwayStation depart = RailwayStation.DA_NANG;
 		RailwayStation arrive = RailwayStation.SAI_GON;
 		String expectedTicketTableTitle = String.format(Constant.TICKET_TITLE_TABLE_FORMAT, depart.getValue(), arrive.getValue());
 		
 		log.info("Pre-condition: an actived account is existing");
-		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
+		CreateAndActiveAccountFlow.createAndActivateAccount(account);
 		
 		log.info("TC14 - User can check price of ticket from Timetable");
 		log.info("Step1 - Navigate to QA Railway Website");
@@ -124,6 +128,7 @@ public class BookTicketTest extends TestBase {
 	 */
 	@Test
 	public void TC15_BookTicketFromTimeTable() {
+		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		String expectedMsg = Constant.BOOK_TICKET_SUCCESS;
 		String actualMsg;
 		RailwayStation depart = RailwayStation.QUANG_NGAI;
@@ -131,7 +136,7 @@ public class BookTicketTest extends TestBase {
 		Ticket ticket = new Ticket(DateTimeUtils.getNextDate(1),depart,arrive,SeatType.HARD_BED,5);
 		
 		log.info("Pre-condition: an actived account is existing");
-		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
+		CreateAndActiveAccountFlow.createAndActivateAccount(account);
 		
 		log.info("TC15 - User can book ticket from Timetable");
 		log.info("Step1 - Navigate to QA Railway Website");
