@@ -156,7 +156,8 @@ public class BookTicketTest extends TestBase {
 		bookTicketPage = timeTablePage.bookTicketByStation(depart, arrive);
 		
 		log.info("Verify book ticket form is shown with the corrected \"depart from\" and \"Arrive at\"");
-		Assert.assertTrue(bookTicketPage.checkTicketStation(depart, arrive), "The form is not displayed as expected");
+		Assert.assertEquals(bookTicketPage.getDepartStaionText().trim(), depart.getValue().trim(), "The depart station is not displayed as expected.");
+		Assert.assertEquals(bookTicketPage.getArriveStationText().trim(), arrive.getValue().trim(), "The arrive station is not displayed as expected.");
 		
 		log.info("Step5 - Select Depart date = tomorrow");
 		log.info("Step6 - Select Ticket amount = 5");

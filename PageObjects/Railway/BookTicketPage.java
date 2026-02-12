@@ -79,15 +79,14 @@ public class BookTicketPage extends GeneralPage {
     	return new BookingResultPage();
     }
     
-    public boolean checkTicketStation(RailwayStation departStaion, RailwayStation arriveStation) {
+    public String getDepartStaionText() {
+    	ElementUtils.scrollToElement(ddlDepartStation);
+    	return ElementUtils.getSelectedText(ddlDepartStation);
+    }
+    
+    public String getArriveStationText() {
     	ElementUtils.scrollToElement(ddlArriveStation);
-    	String actualDepartStaion = ElementUtils.getSelectedText(ddlDepartStation);
-    	String actualArriveStationStaion = ElementUtils.getSelectedText(ddlArriveStation);
-    	if (!actualDepartStaion.equals(departStaion.getValue()))
-    		return false;
-    	if (!actualArriveStationStaion.equals(arriveStation.getValue()))
-    		return false;
-    	return true;
+    	return ElementUtils.getSelectedText(ddlArriveStation);
     }
 
 }
