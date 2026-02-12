@@ -56,94 +56,95 @@ public class ElementUtils {
 		JavascriptExecutor js = (JavascriptExecutor) Constant.WEBDRIVER;
 		js.executeScript("arguments[0].scrollIntoView(true);", Constant.WEBDRIVER.findElement(locator));
 	}
-	
+
 	public static void selectByVisibleText(By locator, String text) {
-	    WaitUtils.waitForVisible(locator); WebElement element = Constant.WEBDRIVER.findElement(locator);
-	    Select select = new Select(element);
-	    select.selectByVisibleText(text);
+		WaitUtils.waitForVisible(locator);
+		WebElement element = Constant.WEBDRIVER.findElement(locator);
+		Select select = new Select(element);
+		select.selectByVisibleText(text);
 	}
-	
+
 	/**
 	 * Use for select element
+	 * 
 	 * @param locator
 	 * @param value
 	 */
 	public static void selectByValue(By locator, String value) {
-	    WaitUtils.waitForVisible(locator);
-	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
-	    select.selectByValue(value);
+		WaitUtils.waitForVisible(locator);
+		Select select = new Select(Constant.WEBDRIVER.findElement(locator));
+		select.selectByValue(value);
 	}
-	
+
 	/**
 	 * Use for select element
+	 * 
 	 * @param locator
 	 * @param index
 	 */
 	public static void selectByIndex(By locator, int index) {
-	    WaitUtils.waitForVisible(locator);
-	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
-	    select.selectByIndex(index);
+		WaitUtils.waitForVisible(locator);
+		Select select = new Select(Constant.WEBDRIVER.findElement(locator));
+		select.selectByIndex(index);
 	}
-	
+
 	/**
 	 * Use for select element
+	 * 
 	 * @param locator
 	 * @return
 	 */
 	public static String getSelectedValue(By locator) {
-	    WaitUtils.waitForVisible(locator);
-	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
-	    return select.getFirstSelectedOption().getAttribute("value");
+		WaitUtils.waitForVisible(locator);
+		Select select = new Select(Constant.WEBDRIVER.findElement(locator));
+		return select.getFirstSelectedOption().getAttribute("value");
 	}
-	
+
 	/**
 	 * Use for select element
+	 * 
 	 * @param locator
 	 * @return
 	 */
 	public static String getSelectedText(By locator) {
-	    WaitUtils.waitForVisible(locator);
-	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
-	    return select.getFirstSelectedOption().getText();
+		WaitUtils.waitForVisible(locator);
+		Select select = new Select(Constant.WEBDRIVER.findElement(locator));
+		return select.getFirstSelectedOption().getText();
 	}
 
 	/**
 	 * Use for table
+	 * 
 	 * @param table
 	 * @return
 	 */
 	public static Map<String, Integer> getHeaderIndexMap(WebElement table) {
 		List<WebElement> headers = table.findElements(By.tagName("th"));
-		
-        Map<String, Integer> headerIndexMap = new HashMap<>();
-        for (int i = 0; i < headers.size(); i++) {
-        	headerIndexMap.put(headers.get(i).getText().toLowerCase().trim(), i);
-        }
-        return headerIndexMap;
-    }
 
-    /**
-     * Use for table
-     * @param row
-     * @param headerMap
-     * @param headerName
-     * @return value string text
-     */
-    public static String getCellText(WebElement row, Map<String, Integer> headerMap, String headerName) {
-        Integer index = headerMap.get(headerName);
-        
-        if (index==null) {
-        	throw new RuntimeException("Header not found: " + headerName);
-        }
-        
-        List<WebElement> cells = row.findElements(By.tagName("td"));
-        return cells.get(index).getText().trim();
-    }
+		Map<String, Integer> headerIndexMap = new HashMap<>();
+		for (int i = 0; i < headers.size(); i++) {
+			headerIndexMap.put(headers.get(i).getText().toLowerCase().trim(), i);
+		}
+		return headerIndexMap;
+	}
 
-    
-	
+	/**
+	 * Use for table
+	 * 
+	 * @param row
+	 * @param headerMap
+	 * @param headerName
+	 * @return value string text
+	 */
+	public static String getCellText(WebElement row, Map<String, Integer> headerMap, String headerName) {
+		Integer index = headerMap.get(headerName);
 
-	
-	
+		if (index == null) {
+			throw new RuntimeException("Header not found: " + headerName);
+		}
+
+		List<WebElement> cells = row.findElements(By.tagName("td"));
+		return cells.get(index).getText().trim();
+	}
 
 }

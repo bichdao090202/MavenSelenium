@@ -42,6 +42,13 @@ public class WaitUtils {
 
 	}
 	
+	public static void waitUntilElementRefreshed(By locator) {
+	    WebDriverWait wait = new WebDriverWait(Constant.WEBDRIVER, Duration.ofSeconds(10));
+	    wait.until(ExpectedConditions.refreshed(
+	            ExpectedConditions.presenceOfElementLocated(locator)));
+	}
+
+	
 	public static void waitForPresence(By locator) {
         new WebDriverWait(Constant.WEBDRIVER,Duration.ofSeconds(30)).until(
                 ExpectedConditions.presenceOfElementLocated(locator)

@@ -5,6 +5,8 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Date;
 
 public class DateTimeUtils {
@@ -18,16 +20,15 @@ public class DateTimeUtils {
     }
     
     /**
-     * @param daysToAdd
-     * @param pattern example: "M/d/yyyy", "dd/MM/yyyy", "yyyy-MM-dd", "EEEE, dd MMMM yyyy",...
-     * @return return LocalDate
+     * Parses a date string to LocalDate using the given pattern.
+     * @param dateString the date string (e.g. "12/02/2026")
+     * @param pattern the date pattern (e.g. "dd/MM/yyyy")
+     * @return parsed LocalDate
+     * @throws DateTimeParseException if the text cannot be parsed
      */
-    public static LocalDate getNextDate(int daysToAdd) {
-        LocalDate resultDate = LocalDate.now().plusDays(daysToAdd);
-        return resultDate;
+    public static LocalDate parseToLocalDate(String dateString, String pattern) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+        return LocalDate.parse(dateString, formatter);
     }
     
-    
-    
-
 }

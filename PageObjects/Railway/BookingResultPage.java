@@ -1,52 +1,21 @@
 package railway;
 
-import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.Map;
-
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.testng.Assert;
 
 import common.ElementUtils;
-import common.WaitUtils;
 
 public class BookingResultPage extends GeneralPage {
 
-	private final By tblResult = By.xpath("//table[contains(@class,'WideTable')]");
 	private final By lblTitle = By.xpath("//h1");
+	private final String sCellValueFomartByHeader = "//tr/td[position() = count(//th[.='%s']/preceding-sibling::th) + 1]";
 
 	public String getTitlePage() {
 		return ElementUtils.getElementText(lblTitle);
 	}
 
-	public void checkTicket(Ticket ticket) {
-		WaitUtils.waitForVisible(tblResult);
-		WebElement table = Constant.WEBDRIVER.findElement(tblResult);
-		Map<String, Integer> headerMap = ElementUtils.getHeaderIndexMap(table);
-
-		List<WebElement> rows = table.findElements(By.cssSelector("tbody tr"));
-		if (rows.isEmpty()) {
-			throw new RuntimeException("Ticket table has no data rows");
-		}
-
-		WebElement row = rows.get(1);
-
-		Assert.assertEquals(ElementUtils.getCellText(row, headerMap, "depart station"),
-				ticket.getDepartStation().getValue(), "Depart station is wrong");
-
-		Assert.assertEquals(ElementUtils.getCellText(row, headerMap, "arrive station"),
-				ticket.getArrivalStation().getValue(), "Arrive station is wrong");
-
-		Assert.assertEquals(ElementUtils.getCellText(row, headerMap, "seat type"), ticket.getSeatType().getValue(),
-				"Seat type is wrong");
-
-		Assert.assertEquals(ElementUtils.getCellText(row, headerMap, "depart date"),
-				ticket.getDepartDate().format(DateTimeFormatter.ofPattern(Constant.DATE_FORMAT)),
-				"Depart date is wrong");
-
-		Assert.assertEquals(ElementUtils.getCellText(row, headerMap, "amount"),
-				String.valueOf(ticket.getTicketAmount()), "Amount ticket is wrong");
+	public String getCellStringByHeader(String header) {
+		By valueLocator = By.xpath(String.format(sCellValueFomartByHeader, header));
+		return ElementUtils.getElementText(valueLocator);
 	}
 
 }
