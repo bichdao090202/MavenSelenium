@@ -8,9 +8,9 @@ import guerrillaemail.GuerrillaEmailPage;
 
 public abstract class GeneralPage {
 	private String menuTab = "//div[@id='menu']//li/a[span[text()='%s']]";
-
 	private final By tabLogout = By.xpath("//div[@id='menu']//a[@href='/Account/Logout']");
 	private final By lblWelcomeMessage = By.xpath("//div[@class='account']/strong");
+	private final By lblCurrentTab = By.xpath("//li[@class='selected']");
 
 	protected WebElement getLbWelcomeMessage() {
 		return Constant.WEBDRIVER.findElement(lblWelcomeMessage);
@@ -45,13 +45,15 @@ public abstract class GeneralPage {
 			return (T) new TimeTablePage();
 		case MY_TICKET:
 			return (T) new MyTicketPage();
+		case LOGOUT:
+			return (T) new HomePage();
 		default:
 			return (T) new HomePage() ;
 		}
 	}
 
-	public GuerrillaEmailPage gotoGuerrillaEmailPage(String fakeEmailPageLink) {
-		Constant.WEBDRIVER.navigate().to(fakeEmailPageLink);
+	public GuerrillaEmailPage gotoGuerrillaEmailPage() {
+		Constant.WEBDRIVER.navigate().to(Constant.FAKE_EMAIL_WEB_URL);
 		return new GuerrillaEmailPage();
 	}
 
@@ -61,6 +63,10 @@ public abstract class GeneralPage {
 		} catch (Exception e) {
 			return false;
 		}
+	}
+	
+	public String getCurrentTabName() {
+		return ElementUtils.getElementText(lblCurrentTab);
 	}
 
 }

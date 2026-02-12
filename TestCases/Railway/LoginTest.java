@@ -12,13 +12,13 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC01_LoginWithValidUsernameAndPassword() {
-		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);;
+		Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
 		String expectedMsg  = String.format(Constant.MSG_WELCOME_USER, Constant.USERNAME);
 
-		log.info("TC01 - User can log into Railway with valid username and password");
+		log.info("TC01 - User can log into Railway with valid username and password.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
-		
+
 		log.info("Step2 - Click on \"Login\" tab");
 		homePage.gotoPage(MenuItem.LOGIN);
 		
@@ -26,12 +26,13 @@ public class LoginTest extends TestBase {
 		log.info("Step4 - Click on \"Login\" button");
 		generalPage = loginPage.login(account);
 
-		log.info("Verify that user is logged into Railway. Welcome user message is displayed.");
-		boolean isHomePage = (generalPage instanceof HomePage);
-		Assert.assertTrue(isHomePage, "User log into Railway failed");
-		log.info("Home page displays success");
-		String actualMsg = loginPage.login(account).getWelcomeMessage();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Welcome message is not displayed as expected");
+		log.info("Verify user is logged into Railway.");
+		boolean isRedirectedToHomePage = (generalPage instanceof HomePage);
+		Assert.assertTrue(isRedirectedToHomePage, "User should be redirected to HomePage after successful login.");
+		
+		log.info("Verify welcome user message is displayed.");
+		String actualMsg = generalPage.getWelcomeMessage();
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Welcome message is not displayed as expected.");
 	}
 
 	/**
@@ -42,7 +43,7 @@ public class LoginTest extends TestBase {
 		Account account = new Account("", Constant.PASSWORD);
 		String expectedMsg = Constant.MSG_PROBLEM_WITH_LOGIN;
 
-		log.info("TC02_User cannot login with blank \"Username\" textbox");
+		log.info("TC02 - User cannot login with blank \"Username\" textbox.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
@@ -54,9 +55,9 @@ public class LoginTest extends TestBase {
 		log.info("Step4 - Click on \"Login\" button");
 		loginPage.login(account);
 
-		log.info("Verify that user can't login and message " + expectedMsg + " appears.");
+		log.info("Verify user can't login and message \"" + expectedMsg + "\" appears.");
 		String actualMsg = loginPage.getLoginErrorMessage();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Login error message is incorrect.");
 	}
 
 	/**
@@ -64,10 +65,10 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC03_LoginWithInvalidPassword() {
-		Account account = new Account(Constant.USERNAME, "gh");;
-		String expectedMsg = Constant.MSG_PROBLEM_WITH_LOGIN;;
+		Account account = new Account(Constant.USERNAME, "@@");
+		String expectedMsg = Constant.MSG_PROBLEM_WITH_LOGIN;
 
-		log.info("TC03_User cannot log into Railway with invalid password ");
+		log.info("TC03 - User cannot log into Railway with invalid password.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
@@ -78,9 +79,9 @@ public class LoginTest extends TestBase {
 		log.info("Step4 - Click on \"Login\" button");
 		loginPage.login(account);
 
-		log.info("Verify that error message " + expectedMsg + " is displayed.");
+		log.info("Verify error message \"" + expectedMsg + "\" is displayed.");
 		String actualMsg = loginPage.getLoginErrorMessage();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Login error message should be displayed when entering invalid password.");
 	}
 
 	/**
@@ -88,10 +89,10 @@ public class LoginTest extends TestBase {
 	 */
 	@Test
 	public void TC04_LoginWithWrongPasswordManyTimes() {
-		Account account = new Account(Constant.USERNAME, "gh");
+		Account account = new Account(Constant.USERNAME, HelperUtil.randomString());
 		String expectedMsg = Constant.MSG_INVALID_USERNAME_PASSWORD;
 
-		log.info("TC04_System shows message when user enters wrong password many times");
+		log.info("TC04 - System shows message when user enters wrong password many times.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
@@ -102,19 +103,19 @@ public class LoginTest extends TestBase {
 		log.info("Step4 - Click on \"Login\" button");
 		loginPage.login(account);
 
-		log.info("Verify that " + expectedMsg + " is shown");
+		log.info("Verify \"" + expectedMsg + "\" is shown.");
 		String actualMsg = loginPage.getLoginErrorMessage();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Login error message should be displayed after entering invalid password.");
 
 		log.info("Step5 - Repeat step 3 and 4 three more times");
-		for (int i = 0; i <= 3; i++) {
+		for (int i = 0; i < 3; i++) {
 			loginPage.login(account);
 		}
 
-		log.info("Verify that user can't login and message " + Constant.MSG_RUN_OUT_OF_TRY_LOGIN + " appears.");
+		log.info("Verify user can't login and message \"" + Constant.MSG_RUN_OUT_OF_TRY_LOGIN + "\" appears.");
 		actualMsg = loginPage.getLoginErrorMessage();
 		expectedMsg = Constant.MSG_RUN_OUT_OF_TRY_LOGIN;
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Account should be locked after entering wrong password multiple times.");
 	}
 
 	/**
@@ -123,11 +124,12 @@ public class LoginTest extends TestBase {
 	@Test
 	public void TC05_LoginWithUnactiveAccount() {
 		String expectedMsg = Constant.MSG_INVALID_USERNAME_PASSWORD;
-		String unActiveEmail = "zskolgxt@sharklasers.com";
-		String unActivePassword = HelperUtil.randomString();
-		Account account = new Account(unActiveEmail, unActivePassword);
+		Account inactiveAccount = new Account(HelperUtil.randomEmail(), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		
-		log.info("TC05_User can't login with an account hasn't been activated");
+		log.info("TC05 - User can't login with an account hasn't been activated.");
+		log.info("Pre-condition: a not-active account is existing.");
+		AccountManagementFlow.createAccount(inactiveAccount);
+		
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
@@ -136,10 +138,10 @@ public class LoginTest extends TestBase {
 		
 		log.info("Step3 - Enter username and password of account hasn't been activated.");
 		log.info("Step4 - Click on \"Login\" button");
-		loginPage.login(account);
+		loginPage.login(inactiveAccount);
 
-		log.info("Verify that user can't login and message " + expectedMsg + " appears.");
+		log.info("Verify user can't login and message \"" + expectedMsg + "\" appears.");
 		String actualMsg = loginPage.getLoginErrorMessage();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Login should fail for an inactive account.");
 	}
 }

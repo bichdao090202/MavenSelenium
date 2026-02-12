@@ -32,6 +32,8 @@ public class Constant {
     public static final String MSG_RESET_PASSWORD_SAME_PASSWORD_ERROR = "The new password cannot be the same with the current password";
     public static final String MSG_RESET_PASSWORD_FAILED_MESSAGE = "Could not reset password. Please correct the errors and try again.";
     public static final String MSG_RESET_PASSWORD_CONFIRM_PASSWORD_NOT_MATCH_ERROR = "The password confirmation did not match the new password.";
+    public static final String MSG_CONFIRM_RESET_PASSWORD_ERROR = "The password confirmation did not match the new password.";
+    
     
     public static final String BOOK_TICKET_SUCCESS = "Ticket booked successfully!";
     public static final String TICKET_TITLE_TABLE_FORMAT = "Ticket price from %s to %s";

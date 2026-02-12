@@ -12,14 +12,15 @@ public class ResetPasswordTest extends TestBase {
 	 * Reset password shows error if the new password is same as current
 	 */
 	@Test
-	public void TC10_RessetPasswordWithCurrentPassword() {
+	public void TC10_ResetPasswordWithCurrentPassword() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		String expectedMsg = Constant.MSG_RESET_PASSWORD_SAME_PASSWORD_ERROR;
 		
-		log.info("Prepare for pre-condition: an actived account is existing");
-		CreateAndActiveAccountFlow.createAndActivateAccount(account);
+		log.info("Pre-condition: an actived account is existing.");
+		AccountManagementFlow.createAccount(account);
+		AccountManagementFlow.activateAccountWithGuerrilla(account);
 		
-		log.info("TC10 - Reset password shows error if the new password is same as current");
+		log.info("TC10 - Reset password shows error if the new password is same as current.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
@@ -32,41 +33,41 @@ public class ResetPasswordTest extends TestBase {
 		resetPasswordPage.requestResetPassword(account.getEmail());
 		
 		log.info("Step5 - Login to the mailbox (the same mailbox when creating account) ");
-		fakeEmailPage = homePage.gotoGuerrillaEmailPage(Constant.FAKE_EMAIL_WEB_URL);
-
 		log.info("Step6 - Open email with subject contaning \"Please reset your password\" and the email of the account at step 3");
 		log.info("Step7 - Click on reset link");
-		String expectedResetPasswordToken = fakeEmailPage.clickResetPasswordEmailAndReturnToken(account.getEmail());
+		fakeEmailPage = homePage.gotoGuerrillaEmailPage();
+		String expectedResetPasswordToken = fakeEmailPage.clickResetPasswordEmail(account.getEmail());
 		
-		log.info("Vefiry redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token");
+		log.info("Verify redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token.");
 		BrowserUtils.switchToWindowByTitle("Safe Railway - Password Reset");
 		String actualResetPasswordToken = setPasswordPage.getResetToken();
-		Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token is not displayed as expected");
+		Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token displayed on Password Reset page is incorrect.");
 		
 		log.info("Step8 - Input same password into 2 fields  \"new password\" and \"confirm password\"");
 		log.info("Step9 - Click Reset Password");
 		setPasswordPage.setNewPassword(account.getPassword(), account.getPassword());
 		
-		log.info("Verify that message " + expectedMsg + " is shown.");
+		log.info("Verify message \"" + expectedMsg + "\" is shown.");
 		String actualMsg = setPasswordPage.getMessageError();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message for using the current password as new password is incorrect.");
 	}
 	
 	/**
 	 * Reset password shows error if the new password and confirm password doesn't match
 	 */
 	@Test
-	public void TC11_ResetPasswordWithConfirmNotMatch() {
+	public void TC11_ResetPasswordWithNonMatchingConfirmPassword() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 		String newPassword = HelperUtil.randomNumber(8);
 		String confirmNewPassword = HelperUtil.randomNumber(8);
-		String expectedMsgForm = Constant.MSG_RESET_PASSWORD_FAILED_MESSAGE;
+		String expectedFormErrorMessage = Constant.MSG_RESET_PASSWORD_FAILED_MESSAGE;
 		String expectedConfirmPasswordError = Constant.MSG_RESET_PASSWORD_CONFIRM_PASSWORD_NOT_MATCH_ERROR;
 		
-		log.info("Prepare for pre-condition: an actived account is existing");
-		CreateAndActiveAccountFlow.createAndActivateAccount(account);
+		log.info("Pre-condition: an actived account is existing.");
+		AccountManagementFlow.createAccount(account);
+		AccountManagementFlow.activateAccountWithGuerrilla(account);
 		
-		log.info("TC11 - Reset password shows error if the new password and confirm password doesn't match");
+		log.info("TC11 - Reset password shows error if the new password and confirm password doesn't match.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 		
@@ -79,28 +80,27 @@ public class ResetPasswordTest extends TestBase {
 		resetPasswordPage.requestResetPassword(account.getEmail());
 		
 		log.info("Step5 - Login to the mailbox (the same mailbox when creating account) ");
-		fakeEmailPage = homePage.gotoGuerrillaEmailPage(Constant.FAKE_EMAIL_WEB_URL);
+		fakeEmailPage = homePage.gotoGuerrillaEmailPage();
 
 		log.info("Step6 - Open email with subject contaning \"Please reset your password\" and the email of the account at step 3");
 		log.info("Step7 - Click on reset link");
-		String expectedResetPasswordToken = fakeEmailPage.clickResetPasswordEmailAndReturnToken(account.getEmail());
+		String expectedResetPasswordToken = fakeEmailPage.clickResetPasswordEmail(account.getEmail());
 		
-		log.info("Vefiry redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token");
+		log.info("Verify redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token.");
 		BrowserUtils.switchToWindowByTitle("Safe Railway - Password Reset");
 		String actualResetPasswordToken = setPasswordPage.getResetToken();
-		Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token is not displayed as expected");
+		Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token displayed on Password Reset page is incorrect.");
 		
 		log.info("Step8 - Input different input into 2 fields  \"new password\" and \"confirm password\"");
 		log.info("Step9 - Click Reset Password");
 		setPasswordPage.setNewPassword(newPassword,confirmNewPassword);
 		
-		log.info("Error message " + expectedMsgForm + " displays above the form.");
+		log.info("Error message \"" + expectedFormErrorMessage + "\" displays above the form.");
 		String actualMsgForm = setPasswordPage.getMessageError();
-		Assert.assertEquals(actualMsgForm.trim(), expectedMsgForm.trim(), "Error message is not displayed as expected");
+		Assert.assertEquals(actualMsgForm.trim(), expectedFormErrorMessage.trim(), "Form-level error message is incorrect when new password and confirm password do not match.");
 		
-		log.info("Error message " + expectedConfirmPasswordError + " displays next to the confirm password field.");
-		String actualConfirmPasswordError = setPasswordPage.getMessageError();
-		Assert.assertEquals(actualMsgForm.trim(), expectedConfirmPasswordError.trim(), "Confirm password error message is not displayed as expected");
+		log.info("Error message \"" + expectedConfirmPasswordError + "\" displays next to the confirm password field.");
+		String actualConfirmPasswordError = setPasswordPage.getConfirmErrorMessage();
+		Assert.assertEquals(actualConfirmPasswordError.trim(), expectedConfirmPasswordError.trim(), "Confirm Password field error message is incorrect when passwords do not match.");
 	}
-
 }

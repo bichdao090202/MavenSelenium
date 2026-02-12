@@ -104,7 +104,7 @@ public class ElementUtils {
 	public static String getSelectedText(By locator) {
 	    WaitUtils.waitForVisible(locator);
 	    Select select = new Select(Constant.WEBDRIVER.findElement(locator));
-	    return select.getFirstSelectedOption().getText().trim();
+	    return select.getFirstSelectedOption().getText();
 	}
 
 	/**

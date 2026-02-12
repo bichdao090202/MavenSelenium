@@ -19,7 +19,7 @@ public class GuerrillaEmailPage {
 	private final By tdEmailResetPassword = By.xpath("//td[contains(text(),'Please reset your password')]");
 	private final By lnkResetPassword = By.xpath("//a[contains(@href,'/Account/PasswordReset')]");
 	
-	public String getFakeEmail() {
+	public String getGuerrillaEmail() {
 		return ElementUtils.getElementText(lblEmail) + "@sharklasers.com";
 	}
 	
@@ -35,7 +35,7 @@ public class GuerrillaEmailPage {
 		ElementUtils.clickElement(lnkConfirm);
 	}
 	
-	public String clickResetPasswordEmailAndReturnToken(String email) {
+	public String clickResetPasswordEmail(String email) {
 		setEmail(email);
 		ElementUtils.clickElement(tdEmailResetPassword);
 		String resetPasswordToken = getResetToken();

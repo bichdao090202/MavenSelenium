@@ -5,7 +5,6 @@ import org.testng.annotations.Test;
 
 import common.BrowserUtils;
 import common.HelperUtil;
-import common.WaitUtils;
 import guerrillaemail.GuerrillaEmailPage;
 
 public class CreateAccountTest extends TestBase {
@@ -15,12 +14,10 @@ public class CreateAccountTest extends TestBase {
 	 */
 	@Test
 	public void TC07_createAccountWithInUseEmail() {
-		String pid = HelperUtil.randomNumber(8);
-		Account account = new Account(Constant.USERNAME, Constant.PASSWORD, pid);
-		String actualMsg;
+		Account account = new Account(Constant.USERNAME, Constant.PASSWORD, HelperUtil.randomNumber(8));
 		String expectedMsg = Constant.MSG_REGISTER_FAILED_EMAIL_USED;
 
-		log.info("TC07 - User can't create account with an already in-use email");
+		log.info("TC07 - User can't create account with an already in-use email.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 
@@ -31,9 +28,9 @@ public class CreateAccountTest extends TestBase {
 		log.info("Step4 - Click on \"Register\" button");
 		registerPage.createAccount(account);
 
-		log.info("Verify that error message " + expectedMsg + " displays above the form.");
-		actualMsg = registerPage.getFormRegisterErrorMessage();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Error message is not displayed as expected");
+		log.info("Verify error message \"" + expectedMsg + "\" displays above the form.");
+		String actualMsg = registerPage.getFormRegisterErrorMessage();
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Form error message for used email is incorrect.");
 	}
 
 	/**
@@ -42,85 +39,82 @@ public class CreateAccountTest extends TestBase {
 	@Test
 	public void TC08_CreateAccountWithEmptyPasswordAndPID() {
 		Account account = new Account(HelperUtil.randomEmail(), "", "");
-		String actualFormErrorMsg;
 		String expectedFormErrorMsg = Constant.MSG_REGISTER_FAILED;
-		String actualPassworErrorMsg;
-		String expectedPassworErrorMsg = Constant.MSG_PASSWORD_FIELD;
-		String actualPidErrorMsg;
+		String expectedPasswordErrorMsg = Constant.MSG_PASSWORD_FIELD;
 		String expectedPidErrorMsg = Constant.MSG_PID_FIELD;
 
-		log.info("TC08 - User can't create account while password and PID fields are empty");
+		log.info("TC08 - User can't create account while password and PID fields are empty.");
 		log.info("Step1 - Navigate to QA Railway Website");
 		homePage.open();
 
-		log.info("Step2 -  Click on \"Register\" tab");
+		log.info("Step2 - Click on \"Register\" tab");
 		homePage.gotoPage(MenuItem.REGISTER);
 
 		log.info("Step3 - Enter valid email address and leave other fields empty");
 		log.info("Step4 - Click on \"Register\" button");
 		registerPage.createAccount(account);
 
-		log.info("Verify that message " + expectedFormErrorMsg + " appears above the form");
-		actualFormErrorMsg = registerPage.getFormRegisterErrorMessage();
+		log.info("Verify message \"" + expectedFormErrorMsg + "\" appears above the form.");
+		String actualFormErrorMsg = registerPage.getFormRegisterErrorMessage();
 		Assert.assertEquals(actualFormErrorMsg.trim(), expectedFormErrorMsg.trim(),
-				"Form error message is not displayed as expected");
+				"Form-level error message is incorrect when password and PID are empty.");
 
-		log.info("Verify that next to password fields, error message " + expectedPassworErrorMsg + " displays.");
-		actualPassworErrorMsg = registerPage.getPasswordRegisterErrorMessage();
-		Assert.assertEquals(actualPassworErrorMsg.trim(), expectedPassworErrorMsg.trim(),
-				"Password error message is not displayed as expected");
+		log.info("Verify next to password fields, error message \"" + expectedPasswordErrorMsg + "\" displays.");
+		String actualPassworErrorMsg = registerPage.getPasswordRegisterErrorMessage();
+		Assert.assertEquals(actualPassworErrorMsg.trim(), expectedPasswordErrorMsg.trim(),
+				"Password field error message is incorrect when password is empty.");
 
-		log.info("Verify that next to PID fields, error message " + expectedPidErrorMsg + " displays.");
-		actualPidErrorMsg = registerPage.getPidRegisterErrorMessage();
+		log.info("Verify next to PID fields, error message \"" + expectedPidErrorMsg + "\" displays.");
+		String actualPidErrorMsg = registerPage.getPidRegisterErrorMessage();
 		Assert.assertEquals(actualPidErrorMsg.trim(), expectedPidErrorMsg.trim(),
-				"Pid error message is not displayed as expected");
+				"PID field error message is incorrect when PID is empty.");
 	}
 
 	/**
 	 * User create and activate account
 	 */
 	@Test
-	public void TC09_CreateAndActiveAccount() {
-		String password = HelperUtil.randomString();
-		String pid = HelperUtil.randomNumber(8);
-		String actualMsg;
+	public void TC09_CreateAndActivateAccount() {
 		String expectedMsg = Constant.MSG_REGISTER_THANK_YOU;
-		
-		GuerrillaEmailPage fakeEmailPage = homePage.gotoGuerrillaEmailPage(Constant.FAKE_EMAIL_WEB_URL);
-		String fakeEmail = fakeEmailPage.getFakeEmail();
-		Account account = new Account(fakeEmail, password, pid);
-		System.out.println(account);
+		GuerrillaEmailPage guerrillaEmailPage = new GuerrillaEmailPage();
+		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
 
-		log.info("TC09 - User create and activate account");
+		log.info("TC09 - User create and activate account.");
 		log.info("Step1 - Navigate to QA Railway Website");
-		
 		homePage.open();
-		WaitUtils.waitForSeconds(3);
 
-		log.info("Step2 - Click on \"Register\"");
-		homePage.gotoPage(MenuItem.REGISTER);
+		log.info("Verify Home page is shown with guide containing href \"create an account\" to \"Register\" page.");
+		Assert.assertTrue(homePage.isHomePage(), "Home page is not displayed.");
+		Assert.assertTrue(homePage.isRegisterLinkShow(), "\"Create an account\" link is not displayed on Home page.");
+
+		log.info("Step2 - Click on \"Create an account\"");
+		homePage.clickCreateAccountLink();
+
+		log.info("Verify Register page is shown.");
+		Assert.assertEquals(generalPage.getCurrentTabName(), MenuItem.REGISTER.getValueTab());
 
 		log.info("Step3 - Enter valid information into all fields");
 		log.info("Step4 - Click on \"Register\" button");
 		registerPage.createAccount(account);
 
-		log.info("Verify that message " + expectedMsg + " is shown");
-		actualMsg = registerPage.getThankYouMessage();
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Thank you message is not displayed as expected");
+		log.info("Verify message \"" + expectedMsg + "\" is shown.");
+		String actualMsg = registerPage.getThankYouMessage();
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Thank you message is not displayed as expected.");
 
 		log.info("Step5 - Get email information (webmail address, mailbox and password) and navigate to that webmail");
-		fakeEmailPage = homePage.gotoGuerrillaEmailPage(Constant.FAKE_EMAIL_WEB_URL);
+		guerrillaEmailPage = homePage.gotoGuerrillaEmailPage();
 
 		log.info("Step6 - Login to the mailbox");
-		log.info("Step7 - Open email with subject containing \"Please confirm your account\"  and the email of the new account at step 3");
+		log.info(
+				"Step7 - Open email with subject containing \"Please confirm your account\"  and the email of the new account at step 3");
 		log.info("Step8 - Click on the activate link");
-		fakeEmailPage.clickConfirmEmail(fakeEmail);
-		
-		log.info("Redirect to Railways page and message " + Constant.MSG_REGISTER_SUCCESS + " is shown.");
+		guerrillaEmailPage.clickConfirmEmail(account.getEmail());
+
+		log.info("Verify Redirect to Railways page and message \"" + Constant.MSG_REGISTER_SUCCESS + "\" is shown.");
 		BrowserUtils.switchToLatestWindow();
 		actualMsg = registerPage.getSuccessMessage();
 		expectedMsg = Constant.MSG_REGISTER_SUCCESS;
-		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Success message is not displayed as expected");
+		Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Success message is not displayed as expected.");
 	}
-	
+
 }
