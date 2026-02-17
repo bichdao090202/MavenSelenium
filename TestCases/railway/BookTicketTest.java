@@ -7,14 +7,6 @@ import org.testng.annotations.Test;
 
 import common.HelperUtil;
 import provider.TestDataProvider;
-import railway.Account;
-import railway.AccountManagementFlow;
-import railway.Constant;
-import railway.MenuItem;
-import railway.RailwayStation;
-import railway.RoutePrice;
-import railway.SeatType;
-import railway.Ticket;
 
 public class BookTicketTest extends TestBase {
 

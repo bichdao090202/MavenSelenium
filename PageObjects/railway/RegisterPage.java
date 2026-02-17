@@ -3,7 +3,6 @@ package railway;
 import org.openqa.selenium.By;
 
 import common.ElementUtils;
-import railway.Account;
 
 public class RegisterPage extends GeneralPage {
 	private final By txtEmail = By.id("email");

@@ -1,11 +1,8 @@
 package railway;
 
-import org.openqa.selenium.By;
-
 import common.BrowserUtils;
 import common.ElementUtils;
-import railway.Constant;
-import railway.Ticket;
+import org.openqa.selenium.By;
 
 public class MyTicketPage extends GeneralPage {
 
@@ -19,7 +16,7 @@ public class MyTicketPage extends GeneralPage {
 
 		By btnCancel = By.xpath(String.format(sRowTicketXpathFormat, ticket.getDepartStation().getValue(),
 				ticket.getArrivalStation().getValue(), ticket.getSeatType().getValue(),
-				ticket.getDepartDate().format(Constant.DEFAULT_DATE_FORMATER), String.valueOf(ticket.getTicketAmount()))
+				ticket.getDepartDate().format(Constant.DEFAULT_DATE_FORMATER), ticket.getTicketAmount())
 				+ "//input[@value='Cancel']");
 		ElementUtils.clickElement(btnCancel);
 		BrowserUtils.acceptAlert();
@@ -29,7 +26,7 @@ public class MyTicketPage extends GeneralPage {
 		By ticketRow = By.xpath(String.format(sRowTicketXpathFormat, ticket.getDepartStation().getValue(),
 				ticket.getArrivalStation().getValue(), ticket.getSeatType().getValue(),
 				ticket.getDepartDate().format(Constant.DEFAULT_DATE_FORMATER),
-				String.valueOf(ticket.getTicketAmount())));
+                ticket.getTicketAmount()));
 
 		return ElementUtils.isElementDisplayed(ticketRow);
 	}

@@ -3,7 +3,6 @@ package railway;
 import org.openqa.selenium.By;
 
 import common.ElementUtils;
-import railway.Account;
 
 public class LoginPage extends GeneralPage {
 	private final By txtUsername = By.xpath("//input[@id='username']");
@@ -15,16 +14,6 @@ public class LoginPage extends GeneralPage {
 	public String getLoginErrorMessage() {
 		return ElementUtils.getElementText(lblLoginErrorMsg);
 	}
-
-//	public GeneralPage login(Account account) {
-//		ElementUtils.clearAndEnter(txtUsername, account.getEmail());
-//		ElementUtils.enter(txtPassword, account.getPassword());
-//		ElementUtils.scrollToElement(btnLogin);
-//		ElementUtils.clickElement(btnLogin);
-//		if (isLogoutDisplayed())
-//			return new HomePage();
-//		return new LoginPage();
-//	}
 
 	@SuppressWarnings("unchecked")
 	public <T extends GeneralPage> T login(Account account) {

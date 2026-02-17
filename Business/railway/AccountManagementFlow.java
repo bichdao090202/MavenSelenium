@@ -2,8 +2,6 @@ package railway;
 
 import common.BrowserUtils;
 import guerrillaemail.GuerrillaEmailPage;
-import railway.HomePage;
-import railway.RegisterPage;
 
 public class AccountManagementFlow {
 	

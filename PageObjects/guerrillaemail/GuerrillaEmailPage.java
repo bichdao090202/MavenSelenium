@@ -57,9 +57,7 @@ public class GuerrillaEmailPage {
 		WaitUtils.waitForVisible(By.cssSelector(".email_body"));
 		WebElement emailBody = Constant.WEBDRIVER.findElement(By.cssSelector(".email_body"));
 		String bodyText = emailBody.getText();
-		String token = extractResetToken(bodyText);
-		return token;
+        return extractResetToken(bodyText);
 	}
-
 
 }
