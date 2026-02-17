@@ -11,10 +11,6 @@ public abstract class GeneralPage {
     private final By lblWelcomeMessage = By.xpath("//div[@class='account']/strong");
     private final By lblCurrentTab = By.xpath("//li[@class='selected']");
 
-    protected WebElement getLbWelcomeMessage() {
-        return Constant.WEBDRIVER.findElement(lblWelcomeMessage);
-    }
-
     public String getWelcomeMessage() {
         return ElementUtils.getElementText(lblWelcomeMessage);
     }

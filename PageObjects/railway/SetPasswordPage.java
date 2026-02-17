@@ -5,8 +5,8 @@ import org.openqa.selenium.By;
 import common.ElementUtils;
 
 public class SetPasswordPage extends GeneralPage {
-	private final By txtNewPassword = By.xpath("//input[@name='newPassword']");
-	private final By txtConfirmPassword = By.xpath("//input[@name='confirmPassword']");
+	private final By txtNewPassword = By.name("newPassword");
+	private final By txtConfirmPassword = By.name("confirmPassword");
 	private final By btnSubmit = By.xpath("//input[@value='Reset Password']");
 	private final By lblMessageSuccess = By.className("success");
 	private final By lblMessageError = By.className("error");
@@ -34,10 +34,11 @@ public class SetPasswordPage extends GeneralPage {
 		return ElementUtils.getElementText(lblErrorConfirmPassword);
 	}
 	
-	public void setNewPassword(String newPassword, String confirmPassword) {
+	public SetPasswordPage setNewPassword(String newPassword, String confirmPassword) {
 		ElementUtils.enter(txtNewPassword, newPassword);
 		ElementUtils.enter(txtConfirmPassword, confirmPassword);
 		ElementUtils.clickElement(btnSubmit);
+		return this;
 	}
 
 }

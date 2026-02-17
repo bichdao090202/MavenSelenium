@@ -23,10 +23,11 @@ public class GuerrillaEmailPage {
 		return ElementUtils.getElementText(lblEmail) + "@sharklasers.com";
 	}
 	
-	public void setEmail(String email) {
+	public GuerrillaEmailPage setEmail(String email) {
 		ElementUtils.clickElement(lblEmail);
 		ElementUtils.clearAndEnter(txtEmail, email);
 		ElementUtils.clickElement(btnSetEmail);
+		return this;
 	}
 
 	public void clickConfirmEmail(String email) {

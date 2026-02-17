@@ -5,8 +5,8 @@ import org.openqa.selenium.By;
 import common.ElementUtils;
 
 public class LoginPage extends GeneralPage {
-	private final By txtUsername = By.xpath("//input[@id='username']");
-	private final By txtPassword = By.xpath("//input[@id='password']");
+	private final By txtUsername = By.id("username");
+	private final By txtPassword = By.id("password");
 	private final By btnLogin = By.xpath("//input[@value='login']");
 	private final By lblLoginErrorMsg = By.xpath("//p[@class='message error LoginForm']");
 	private final By linkResetPassword = By.xpath("//a[@href='/Account/ForgotPassword.cshtml']");

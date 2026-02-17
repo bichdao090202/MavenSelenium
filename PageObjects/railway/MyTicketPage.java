@@ -8,10 +8,10 @@ public class MyTicketPage extends GeneralPage {
 
 	private final String sRowTicketXpathFormat = "//tr[td='%s' and td='%s' and td='%s' and td='%s' and td='%s']";
 
-	public void cancelTicket(Ticket ticket) {
+	public MyTicketPage cancelTicket(Ticket ticket) {
 		if (!isTicketDisplayed(ticket)) {
 			System.out.println("Ticket does not display");
-			return;
+			return this;
 		}
 
 		By btnCancel = By.xpath(String.format(sRowTicketXpathFormat, ticket.getDepartStation().getValue(),
@@ -20,6 +20,7 @@ public class MyTicketPage extends GeneralPage {
 				+ "//input[@value='Cancel']");
 		ElementUtils.clickElement(btnCancel);
 		BrowserUtils.acceptAlert();
+		return this;
 	}
 
 	public boolean isTicketDisplayed(Ticket ticket) {

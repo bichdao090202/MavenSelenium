@@ -164,7 +164,7 @@ public class BookTicketTest extends TestBase {
 		String expectedMsg = Constant.BOOK_TICKET_SUCCESS;
 		RailwayStation depart = RailwayStation.QUANG_NGAI;
 		RailwayStation arrive = RailwayStation.HUE;
-		Ticket ticket = new Ticket(LocalDate.now().plusDays(1), depart, arrive, SeatType.HARD_BED, 5);
+		Ticket ticket = new Ticket(LocalDate.now().plusDays(1), depart, arrive, null, 5);
 
 		log.info("Pre-condition: an actived account is existing");
 		AccountManagementFlow.createAccount(account);
@@ -185,15 +185,18 @@ public class BookTicketTest extends TestBase {
 		bookTicketPage = timeTablePage.bookTicketByStation(depart, arrive);
 
 		log.info("Verify book ticket form is shown with the corrected \"depart from\" and \"Arrive at\"");
-		Assert.assertEquals(bookTicketPage.getDepartStaionText().trim(), depart.getValue().trim(),
+		Assert.assertEquals(bookTicketPage.getDepartStaion(), depart,
 				"The depart station is not displayed as expected.");
-		Assert.assertEquals(bookTicketPage.getArriveStationText().trim(), arrive.getValue().trim(),
+		Assert.assertEquals(bookTicketPage.getArriveStation(), arrive,
 				"The arrive station is not displayed as expected.");
 
 		log.info("Step5 - Select Depart date = tomorrow");
 		log.info("Step6 - Select Ticket amount = 5");
 		log.info("Step7 - Click on \"Book ticket\" button");
-		bookTicketPage.bookTicket(ticket);
+		ticket.setSeatType(bookTicketPage.getCurrentSeatType());
+		bookTicketPage.selectDepartDate(ticket.getDepartDate());
+		bookTicketPage.setTicketAmount(ticket.getTicketAmount());
+		bookTicketPage.clickSubmitBookTicket();
 
 		log.info("Verify that Message " + expectedMsg + " displays.");
 		String actualMsg = bookingResultPage.getTitlePage();
