@@ -1,10 +1,10 @@
-package railwayy;
+package railway;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import commonn.BrowserUtils;
-import commonn.HelperUtil;
+import common.BrowserUtils;
+import common.HelperUtil;
 import railway.Account;
 import railway.AccountManagementFlow;
 import railway.Constant;

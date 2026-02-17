@@ -1,8 +1,8 @@
-package railwayy;
+package railway;
 
 import org.openqa.selenium.By;
 
-import commonn.ElementUtils;
+import common.ElementUtils;
 import railway.Account;
 
 public class RegisterPage extends GeneralPage {

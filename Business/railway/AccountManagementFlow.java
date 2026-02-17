@@ -1,9 +1,9 @@
 package railway;
 
-import commonn.BrowserUtils;
+import common.BrowserUtils;
 import guerrillaemail.GuerrillaEmailPage;
-import railwayy.HomePage;
-import railwayy.RegisterPage;
+import railway.HomePage;
+import railway.RegisterPage;
 
 public class AccountManagementFlow {
 	

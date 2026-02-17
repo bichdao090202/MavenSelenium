@@ -1,9 +1,9 @@
-package railwayy;
+package railway;
 
 import org.openqa.selenium.By;
 
-import commonn.BrowserUtils;
-import commonn.ElementUtils;
+import common.BrowserUtils;
+import common.ElementUtils;
 import railway.Constant;
 import railway.Ticket;
 

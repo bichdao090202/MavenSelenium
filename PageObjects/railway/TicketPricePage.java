@@ -1,4 +1,4 @@
-package railwayy;
+package railway;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +6,7 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import commonn.ElementUtils;
+import common.ElementUtils;
 import railway.Constant;
 import railway.SeatType;
 import railway.TicketPrice;

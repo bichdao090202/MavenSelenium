@@ -1,8 +1,8 @@
-package railwayy;
+package railway;
 
 import org.openqa.selenium.By;
 
-import commonn.ElementUtils;
+import common.ElementUtils;
 
 public class BookingResultPage extends GeneralPage {
 

@@ -1,4 +1,4 @@
-package commonn;
+package common;
 
 import java.time.Duration;
 

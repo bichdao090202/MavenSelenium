@@ -1,8 +1,8 @@
 package railway;
 
-import railwayy.GeneralPage;
-import railwayy.HomePage;
-import railwayy.LoginPage;
+import railway.GeneralPage;
+import railway.HomePage;
+import railway.LoginPage;
 
 public class AuthenticationFlow {
 

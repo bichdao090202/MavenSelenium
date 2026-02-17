@@ -1,9 +1,9 @@
-package railwayy;
+package railway;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import commonn.ElementUtils;
+import common.ElementUtils;
 import guerrillaemail.GuerrillaEmailPage;
 import railway.Constant;
 import railway.MenuItem;

@@ -1,4 +1,4 @@
-package railwayy;
+package railway;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;

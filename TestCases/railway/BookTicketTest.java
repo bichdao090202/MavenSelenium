@@ -1,11 +1,11 @@
-package railwayy;
+package railway;
 
 import java.time.LocalDate;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import commonn.HelperUtil;
+import common.HelperUtil;
 import provider.TestDataProvider;
 import railway.Account;
 import railway.AccountManagementFlow;

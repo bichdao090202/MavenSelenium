@@ -1,4 +1,4 @@
-package railwayy;
+package railway;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -6,9 +6,9 @@ import java.time.format.DateTimeFormatter;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
-import commonn.DateTimeUtils;
-import commonn.ElementUtils;
-import commonn.WaitUtils;
+import common.DateTimeUtils;
+import common.ElementUtils;
+import common.WaitUtils;
 import railway.Constant;
 import railway.RailwayStation;
 import railway.SeatType;

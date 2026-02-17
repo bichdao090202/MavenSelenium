@@ -1,14 +1,14 @@
-package railwayy;
+package railway;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import commonn.HelperUtil;
+import common.HelperUtil;
 import railway.Account;
 import railway.AccountManagementFlow;
 import railway.Constant;
+import railway.HomePage;
 import railway.MenuItem;
-import railwayy.HomePage;
 
 public class LoginTest extends TestBase {
 

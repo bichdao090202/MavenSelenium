@@ -11,7 +11,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 
-import commonn.ExcelUtils;
+import common.ExcelUtils;
 
 public class ExcelDataReader implements DataReader {
 
