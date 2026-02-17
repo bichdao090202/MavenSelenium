@@ -6,8 +6,8 @@ import java.util.regex.Pattern;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import common.ElementUtils;
-import common.WaitUtils;
+import commonn.ElementUtils;
+import commonn.WaitUtils;
 import railway.Constant;
 
 public class GuerrillaEmailPage {

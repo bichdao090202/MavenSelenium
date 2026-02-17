@@ -1,4 +1,4 @@
-package railway;
+package railwayy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +6,10 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import common.ElementUtils;
+import commonn.ElementUtils;
+import railway.Constant;
+import railway.SeatType;
+import railway.TicketPrice;
 
 public class TicketPricePage extends GeneralPage {
 	private final By lblPageTitle = By.xpath("//h1");

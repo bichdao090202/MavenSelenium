@@ -1,4 +1,4 @@
-package railway;
+package railwayy;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -11,6 +11,20 @@ import org.testng.annotations.Parameters;
 import org.testng.asserts.SoftAssert;
 
 import guerrillaemail.GuerrillaEmailPage;
+import railway.Constant;
+import railwayy.BookTicketPage;
+import railwayy.BookingResultPage;
+import railwayy.FAQPage;
+import railwayy.GeneralPage;
+import railwayy.HomePage;
+import railwayy.LoginPage;
+import railwayy.MyTicketPage;
+import railwayy.RegisterPage;
+import railwayy.ResetPasswordPage;
+import railwayy.SetPasswordPage;
+import railwayy.TicketPriceDetailPage;
+import railwayy.TicketPricePage;
+import railwayy.TimeTablePage;
 
 public abstract class TestBase {
 	protected static final Logger log = LogManager.getLogger(TestBase.class);

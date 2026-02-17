@@ -1,8 +1,8 @@
-package railway;
+package railwayy;
 
 import org.openqa.selenium.By;
 
-import common.ElementUtils;
+import commonn.ElementUtils;
 
 public class SetPasswordPage extends GeneralPage {
 	private final By txtNewPassword = By.xpath("//input[@name='newPassword']");

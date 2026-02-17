@@ -1,5 +1,9 @@
 package railway;
 
+import railwayy.GeneralPage;
+import railwayy.HomePage;
+import railwayy.LoginPage;
+
 public class AuthenticationFlow {
 
 	public static GeneralPage login(Account account) {

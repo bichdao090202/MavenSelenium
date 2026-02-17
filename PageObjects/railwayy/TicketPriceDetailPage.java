@@ -1,7 +1,9 @@
-package railway;
+package railwayy;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+
+import railway.Constant;
 
 public class TicketPriceDetailPage extends GeneralPage {
 

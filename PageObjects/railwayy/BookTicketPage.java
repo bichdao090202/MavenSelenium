@@ -1,4 +1,4 @@
-package railway;
+package railwayy;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -6,9 +6,13 @@ import java.time.format.DateTimeFormatter;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
-import common.DateTimeUtils;
-import common.ElementUtils;
-import common.WaitUtils;
+import commonn.DateTimeUtils;
+import commonn.ElementUtils;
+import commonn.WaitUtils;
+import railway.Constant;
+import railway.RailwayStation;
+import railway.SeatType;
+import railway.Ticket;
 
 public class BookTicketPage extends GeneralPage {
 

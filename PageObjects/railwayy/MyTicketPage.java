@@ -1,9 +1,11 @@
-package railway;
+package railwayy;
 
 import org.openqa.selenium.By;
 
-import common.BrowserUtils;
-import common.ElementUtils;
+import commonn.BrowserUtils;
+import commonn.ElementUtils;
+import railway.Constant;
+import railway.Ticket;
 
 public class MyTicketPage extends GeneralPage {
 

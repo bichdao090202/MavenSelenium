@@ -4,7 +4,7 @@
 	<test name="LoginTest">
 		<parameter name="browser" value="firefox" />
 		<classes>
-			<class name="railway.LoginTest" />
+			<class name="railwayy.LoginTest" />
 		</classes>
 	</test>
 </suite>

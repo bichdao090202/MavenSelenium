@@ -1,7 +1,11 @@
-package railway;
+package railwayy;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import railway.Account;
+import railway.Constant;
+import railway.MenuItem;
 
 public class LogoutTest extends TestBase {
 	
