@@ -116,6 +116,7 @@ public class CreateAccountTest extends TestBase {
 
         log.info("Verify Redirect to Railways page and message \"" + Constant.MSG_REGISTER_SUCCESS + "\" is shown.");
         BrowserUtils.switchToLatestWindow();
+        Assert.assertTrue(generalPage.isRailwayPage(), "User is not redirected to Railway page.");
         actualMsg = registerPage.getSuccessMessage();
         expectedMsg = Constant.MSG_REGISTER_SUCCESS;
         Assert.assertEquals(actualMsg.trim(), expectedMsg.trim(), "Success message is not displayed as expected.");

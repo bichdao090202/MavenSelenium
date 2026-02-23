@@ -22,7 +22,7 @@ public class SetPasswordPage extends GeneralPage {
 		return ElementUtils.getElementText(lblMessageSuccess);
 	}
 	
-	public boolean isResetPasswordTitleDisplay() {
+	public boolean isFormResetPasswordDisplay() {
 		return ElementUtils.isElementDisplayed(lblResetPasswodFormTitle);
 	}
 	

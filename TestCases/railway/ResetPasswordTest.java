@@ -39,6 +39,8 @@ public class ResetPasswordTest extends TestBase {
 
         log.info("Verify redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token.");
         BrowserUtils.switchToWindowByTitle("Safe Railway - Password Reset");
+        Assert.assertTrue(generalPage.isRailwayPage(), "User is not redirected to Railway page.");
+        Assert.assertTrue(setPasswordPage.isFormResetPasswordDisplay(), "The Form \"Password Change Form\" is not shown");
         String actualResetPasswordToken = setPasswordPage.getResetToken();
         Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token displayed on Password Reset page is incorrect.");
 
@@ -87,6 +89,8 @@ public class ResetPasswordTest extends TestBase {
 
         log.info("Verify redirect to Railways page and Form \"Password Change Form\" is shown with the reset password token.");
         BrowserUtils.switchToWindowByTitle("Safe Railway - Password Reset");
+        Assert.assertTrue(generalPage.isRailwayPage(), "User is not redirected to Railway page.");
+        Assert.assertTrue(setPasswordPage.isFormResetPasswordDisplay(), "The Form \"Password Change Form\" is not shown");
         String actualResetPasswordToken = setPasswordPage.getResetToken();
         Assert.assertEquals(actualResetPasswordToken, expectedResetPasswordToken, "Reset password token displayed on Password Reset page is incorrect.");
 
