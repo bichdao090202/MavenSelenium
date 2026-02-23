@@ -13,9 +13,14 @@ public class CreateAccountTest extends TestBase {
      */
     @Test
     public void TC07_createAccountWithInUseEmail() {
-        Account account = new Account(Constant.USERNAME, Constant.PASSWORD, HelperUtil.randomNumber(8));
-        String expectedMsg = Constant.MSG_REGISTER_FAILED_EMAIL_USED;
+    	Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(),
+				HelperUtil.randomNumber(8));
+    	String expectedMsg = Constant.MSG_REGISTER_FAILED_EMAIL_USED;
 
+        log.info("Pre-condition: an actived account is existing.");
+		AccountManagementFlow.createAccount(account);
+		AccountManagementFlow.activateAccountWithGuerrilla(account);
+        
         log.info("TC07 - User can't create account with an already in-use email.");
         log.info("Step1 - Navigate to QA Railway Website");
         homePage.open();

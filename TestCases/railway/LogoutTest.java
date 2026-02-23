@@ -14,6 +14,8 @@ public class LogoutTest extends TestBase {
 
         log.info("TC06 - User is redirected to Home page after logging out.");
         log.info("Step1 - Navigate to QA Railway Website");
+        homePage.open();
+        
         log.info("Step2 - Login with valid Email and Password");
         loginPage = homePage.gotoPage(MenuItem.LOGIN);
         homePage = loginPage.login(account);

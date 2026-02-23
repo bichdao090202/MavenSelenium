@@ -42,7 +42,7 @@ public abstract class TestBase {
 
     @AfterMethod
     public void afterMethod() {
-//		Constant.WEBDRIVER.quit();
+		Constant.WEBDRIVER.quit();
     }
 
 }
