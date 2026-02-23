@@ -65,7 +65,6 @@ public abstract class GeneralPage {
     }
     
     public boolean isRailwayPage() {
-    	System.out.println(Constant.WEBDRIVER.getCurrentUrl());
     	return Constant.WEBDRIVER.getCurrentUrl().contains("saferailway.somee.com");
     }
 

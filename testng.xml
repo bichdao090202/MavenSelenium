@@ -2,9 +2,13 @@
 
 <suite name="Suite" verbose="1">
 	<test name="LoginTest">
-		<parameter name="browser" value="firefox" />
+		<parameter name="browser" value="chrome" />
 		<classes>
 			<class name="railway.LoginTest" />
+			<class name="railway.LogoutTest" />
+			<class name="railway.CreateAccountTest" />
+			<class name="railway.ResetPasswordTest" />
+			<class name="railway.BookTicketTest" />
 		</classes>
 	</test>
 </suite>
