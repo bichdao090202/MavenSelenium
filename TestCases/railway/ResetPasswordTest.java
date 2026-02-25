@@ -1,16 +1,24 @@
 package railway;
 
-import common.BrowserUtils;
-import common.HelperUtil;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import common.BrowserUtils;
+import common.HelperUtil;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+
+@Feature("ResetPassword")
 public class ResetPasswordTest extends TestBase {
 
     /**
      * Reset password shows error if the new password is same as current
      */
-    @Test
+	@Test(description = "TC10 - Reset password shows error if the new password is same as current.")
+	@Description("Verify that resetting password fails when the new password is the same as the current password and an appropriate error message is displayed.")
+	@Severity(SeverityLevel.CRITICAL)
     public void TC10_ResetPasswordWithCurrentPassword() {
         Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
         String expectedMsg = Constant.MSG_RESET_PASSWORD_SAME_PASSWORD_ERROR;
@@ -56,7 +64,9 @@ public class ResetPasswordTest extends TestBase {
     /**
      * Reset password shows error if the new password and confirm password doesn't match
      */
-    @Test
+	@Test(description = "TC11 - Reset password shows error if new password and confirm password do not match.")
+	@Description("Verify that resetting password fails when new password and confirm password are different, showing both form-level and field-level error messages.")
+	@Severity(SeverityLevel.NORMAL)
     public void TC11_ResetPasswordWithNonMatchingConfirmPassword() {
         Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(), HelperUtil.randomNumber(8));
         String newPassword = HelperUtil.randomNumber(8);

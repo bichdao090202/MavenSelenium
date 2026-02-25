@@ -6,6 +6,9 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import common.HelperUtil;
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import provider.TestDataProvider;
 
 public class BookTicketTest extends TestBase {
@@ -13,7 +16,9 @@ public class BookTicketTest extends TestBase {
 	/**
 	 * User can book 1 ticket at a time
 	 */
-	@Test
+	@Test(description = "TC12 - User can book 1 ticket at a time.")
+	@Description("Verify that a logged-in user can book exactly one ticket successfully and ticket information is displayed correctly.")
+	@Severity(SeverityLevel.CRITICAL)
 	public void TC12_BookTicket() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(),
 				HelperUtil.randomNumber(8));
@@ -64,7 +69,9 @@ public class BookTicketTest extends TestBase {
 	/**
 	 * User can book many tickets at a time
 	 */
-	@Test
+	@Test(description = "TC13 - User can book many tickets at a time.")
+	@Description("Verify that a logged-in user can book multiple tickets in one transaction and ticket details are correct.")
+	@Severity(SeverityLevel.CRITICAL)
 	public void TC13_BookManyTicket() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(),
 				HelperUtil.randomNumber(8));
@@ -115,7 +122,9 @@ public class BookTicketTest extends TestBase {
 	/**
 	 * User can check price of ticket from Timetable
 	 */
-	@Test(dataProvider = "routePriceData", dataProviderClass = TestDataProvider.class)
+	@Test(description = "TC14 - User can check ticket price from Timetable.", dataProvider = "routePriceData", dataProviderClass = TestDataProvider.class)
+	@Description("Verify that ticket prices for each seat type are displayed correctly for a selected route in Timetable.")
+	@Severity(SeverityLevel.NORMAL)
 	public void TC14_CheckTicketPrice(RoutePrice routePrice) {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(),
 				HelperUtil.randomNumber(8));
@@ -157,7 +166,9 @@ public class BookTicketTest extends TestBase {
 	/**
 	 * User can book ticket from Timetable
 	 */
-	@Test
+	@Test(description = "TC15 - User can book ticket from Timetable.")
+	@Description("Verify that a user can navigate from Timetable to Book Ticket page with correct stations and complete booking successfully.")
+	@Severity(SeverityLevel.CRITICAL)
 	public void TC15_BookTicketFromTimeTable() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(),
 				HelperUtil.randomNumber(8));
@@ -218,7 +229,9 @@ public class BookTicketTest extends TestBase {
 	/**
 	 * User can cancel a ticket
 	 */
-	@Test
+	@Test(description = "TC16 - User can cancel a booked ticket.")
+	@Description("Verify that a user can cancel an existing ticket and the canceled ticket is removed from My Ticket page.")
+	@Severity(SeverityLevel.CRITICAL)
 	public void TC16_CancelTicket() {
 		Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(),
 				HelperUtil.randomNumber(8));

@@ -3,12 +3,20 @@ package railway;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+
+@Feature("Logout")
 public class LogoutTest extends TestBase {
 
     /**
      * User is redirected to Home page after logging out
      */
-    @Test()
+	@Test(description = "TC06 - User is redirected to Home page after logging out.")
+	@Description("Verify that a logged-in user can log out successfully, is redirected to Home page, and the Log out tab disappears.")
+	@Severity(SeverityLevel.NORMAL)
     public void TC06_Logout() {
         Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
 

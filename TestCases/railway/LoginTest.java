@@ -1,15 +1,23 @@
 package railway;
 
 import common.HelperUtil;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+@Feature("Login")
 public class LoginTest extends TestBase {
 
     /**
      * User can log into Railway with valid username and password
      */
-    @Test
+	@Test(description = "TC01 - User can log into Railway with valid username and password.")
+	@Description("Verify user can login successfully and see welcome message.")
+	@Severity(SeverityLevel.CRITICAL)
     public void TC01_LoginWithValidUsernameAndPassword() {
         Account account = new Account(Constant.USERNAME, Constant.PASSWORD);
         String expectedMsg = String.format(Constant.MSG_WELCOME_USER, Constant.USERNAME);
@@ -37,7 +45,9 @@ public class LoginTest extends TestBase {
     /**
      * User cannot log in with blank "Username" textbox
      */
-    @Test
+	@Test(description = "TC02 - User cannot login with blank Username textbox.")
+	@Description("Verify error message appears when Username is blank and Password is provided.")
+	@Severity(SeverityLevel.NORMAL)
     public void TC02_LoginWithBlankUsername() {
         Account account = new Account("", Constant.PASSWORD);
         String expectedMsg = Constant.MSG_PROBLEM_WITH_LOGIN;
@@ -62,7 +72,9 @@ public class LoginTest extends TestBase {
     /**
      * User cannot log into Railway with invalid password
      */
-    @Test
+	@Test(description = "TC03 - User cannot login with invalid password.")
+	@Description("Verify error message appears when Password is invalid.")
+	@Severity(SeverityLevel.NORMAL)
     public void TC03_LoginWithInvalidPassword() {
         Account account = new Account(Constant.USERNAME, "@@");
         String expectedMsg = Constant.MSG_PROBLEM_WITH_LOGIN;
@@ -86,7 +98,9 @@ public class LoginTest extends TestBase {
     /**
      * System shows message when user enters wrong password many times
      */
-    @Test
+	@Test(description = "TC04 - Account is locked after multiple failed login attempts.")
+	@Description("Verify account lock message after entering wrong password multiple times.")
+	@Severity(SeverityLevel.CRITICAL)
     public void TC04_LoginWithWrongPasswordManyTimes() {
         Account account = new Account(Constant.USERNAME, HelperUtil.randomString());
         String expectedMsg = Constant.MSG_INVALID_USERNAME_PASSWORD;
@@ -120,7 +134,9 @@ public class LoginTest extends TestBase {
     /**
      * User can't log in with an account hasn't been activated
      */
-    @Test
+	@Test(description = "TC05 - User can't login with an account hasn't been activated.")
+	@Description("Verify user can't login with an account hasn't been activated.")
+	@Severity(SeverityLevel.CRITICAL)
     public void TC05_LoginWithUnactiveAccount() {
         String expectedMsg = Constant.MSG_INVALID_USERNAME_PASSWORD;
         Account inactiveAccount = new Account(HelperUtil.randomEmail(), HelperUtil.randomString(), HelperUtil.randomNumber(8));

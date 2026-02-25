@@ -1,17 +1,25 @@
 package railway;
 
-import common.BrowserUtils;
-import common.HelperUtil;
-import guerrillaemail.GuerrillaEmailPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import common.BrowserUtils;
+import common.HelperUtil;
+import guerrillaemail.GuerrillaEmailPage;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+
+@Feature("CreateAccount")
 public class CreateAccountTest extends TestBase {
 
     /**
      * User can't create account with an already in-use email
      */
-    @Test
+	@Test(description = "TC07 - User can't create account with an already in-use email.")
+	@Description("Verify that registration fails when using an email that is already registered and an appropriate error message is displayed.")
+	@Severity(SeverityLevel.CRITICAL)
     public void TC07_createAccountWithInUseEmail() {
     	Account account = new Account(HelperUtil.randomEmail("@sharklasers.com"), HelperUtil.randomString(),
 				HelperUtil.randomNumber(8));
@@ -40,7 +48,9 @@ public class CreateAccountTest extends TestBase {
     /**
      * User can't create account while password and PID fields are empty
      */
-    @Test
+	@Test(description = "TC08 - User can't create account while password and PID fields are empty.")
+	@Description("Verify that registration fails when password and PID are empty, and corresponding field-level and form-level error messages are shown.")
+	@Severity(SeverityLevel.NORMAL)
     public void TC08_CreateAccountWithEmptyPasswordAndPID() {
         Account account = new Account(HelperUtil.randomEmail(), "", "");
         String expectedFormErrorMsg = Constant.MSG_REGISTER_FAILED;
@@ -77,7 +87,9 @@ public class CreateAccountTest extends TestBase {
     /**
      * User create and activate account
      */
-    @Test
+	@Test(description = "TC09 - User can create and activate a new account successfully.")
+	@Description("Verify that a user can register with valid information, activate the account via email confirmation, and see a success message.")
+	@Severity(SeverityLevel.BLOCKER)
     public void TC09_CreateAndActivateAccount() {
         String expectedMsg = Constant.MSG_REGISTER_THANK_YOU;
         GuerrillaEmailPage guerrillaEmailPage = new GuerrillaEmailPage();
